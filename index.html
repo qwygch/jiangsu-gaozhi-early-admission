@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>江苏高职提前招生院校汇总</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1f4; --surface:#ffffff; --surface2:#f4f7f9; --ink:#14212b; --muted:#5b6b78;
+  --line:#d7e0e7; --teal:#0b5e63; --teal-ink:#ffffff; --teal-soft:#dceeed;
+  --amber:#b45309; --amber-soft:#fdf0dd; --red:#b3261e; --red-soft:#fbe7e5;
+  --blue:#1d4e89; --blue-soft:#e1ebf6; --green:#1e6b3a; --green-soft:#e0f0e4;
+  --shadow:0 1px 3px rgba(20,33,43,.08),0 6px 18px rgba(20,33,43,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d141a;--surface:#16212b;--surface2:#1b2935;--ink:#e8eff4;--muted:#9db0bf;
+  --line:#2a3b48;--teal:#2a9da6;--teal-ink:#06272a;--teal-soft:#173a3e;
+  --amber:#f0b35e;--amber-soft:#3a2c14;--red:#ff9d94;--red-soft:#3d1d1a;
+  --blue:#8db9e8;--blue-soft:#1c3049;--green:#8fd3a5;--green-soft:#173325;
+  --shadow:0 1px 3px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{min-height:40px;font:inherit;color:inherit}
+a{color:var(--teal);text-underline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+/* hero */
+.hero{background:linear-gradient(150deg,#083f45 0%,#0b5e63 55%,#12707a 100%);color:#eaf6f6;
+  padding:28px 0 22px;margin-bottom:0}
+.hero .wrap{padding-bottom:0}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(24px,5.4vw,38px);line-height:1.25;margin:0 0 8px;font-weight:900}
+.hero p{margin:0;color:#c8e4e4;max-width:760px;font-size:14.5px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px}
+.hstat b{display:block;font-size:24px;line-height:1.15;font-weight:900}
+.hstat span{font-size:12.5px;color:#c8e4e4}
+.alert{margin-top:14px;background:#fff4e0;color:#6b3d05;border-radius:12px;padding:11px 14px;font-size:13.5px}
+.alert b{color:#8a4d00}
+@media(prefers-color-scheme:dark){.alert{background:#3a2c14;color:#f5d9a8}.alert b{color:#f0b35e}}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px}
+.tabs-inner{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:5px;box-shadow:var(--shadow)}
+.tab{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 4px;font-weight:700;
+  font-size:14.5px;cursor:pointer;color:var(--muted);min-height:42px}
+.tab[aria-selected="true"]{background:var(--teal);color:var(--teal-ink)}
+.panel{display:none}.panel.on{display:block}
+
+/* filters */
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:14px;box-shadow:var(--shadow);margin-bottom:14px}
+.search{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;
+  background:var(--surface2);font-size:15.5px}
+.search:focus{outline:2px solid var(--teal);outline-offset:1px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.fgrid label{font-size:12.5px;font-weight:700;color:var(--muted);display:block}
+.fgrid select{width:100%;margin-top:3px;border:1.5px solid var(--line);border-radius:10px;
+  padding:8px 10px;background:var(--surface2);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;
+  padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.count{font-weight:900;font-size:15px}
+.count small{font-weight:500;color:var(--muted)}
+.btn{border:1.5px solid var(--teal);color:var(--teal);background:transparent;border-radius:10px;
+  padding:8px 14px;font-weight:700;cursor:pointer;font-size:13.5px}
+.btn:active{transform:translateY(1px)}
+.spacer{flex:1}
+
+/* school cards */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17.5px;line-height:1.35;font-weight:900}
+.meta{font-size:13px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;line-height:1.5}
+.b-tpl{background:var(--teal-soft);color:var(--teal)}
+.b-nature{background:var(--blue-soft);color:var(--blue)}
+.b-dir{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.b-warn{background:var(--amber-soft);color:var(--amber)}
+.b-ev-strong{background:var(--green-soft);color:var(--green)}
+.b-ev-mid{background:var(--blue-soft);color:var(--blue)}
+.b-ev-weak{background:var(--red-soft);color:var(--red)}
+.kv{font-size:13.5px}
+.kv b{color:var(--muted);font-weight:700}
+.detail{display:none;border-top:1px dashed var(--line);padding-top:10px;flex-direction:column;gap:7px}
+.detail.open{display:flex}
+.detail .kv{font-size:13.5px;word-break:break-word}
+.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.toggle{flex:1;border:0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+  padding:9px;font-weight:700;cursor:pointer;font-size:14px}
+.linkbtn{flex:1;text-align:center;border-radius:10px;padding:9px;font-weight:700;font-size:14px;
+  background:var(--teal);color:var(--teal-ink);text-decoration:none;min-height:40px;
+  display:flex;align-items:center;justify-content:center}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+  padding:34px 18px;text-align:center;color:var(--muted)}
+
+/* sections */
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.sec h2{font-family:"Noto Serif SC",serif;font-size:21px;margin:0 0 6px}
+.sec h3{font-size:16px;margin:16px 0 6px}
+.sec p{margin:6px 0}
+.sec ul,.sec ol{margin:6px 0;padding-left:22px}
+.sec li{margin:4px 0}
+.tpl-head{display:flex;align-items:flex-start;gap:12px}
+.tpl-letter{flex:none;width:44px;height:44px;border-radius:12px;background:var(--teal);
+  color:var(--teal-ink);font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center}
+.tpl-head h2{margin:2px 0 0}
+.tpl-sub{color:var(--muted);font-size:13.5px;margin:0}
+.note{background:var(--amber-soft);color:var(--amber);border-radius:11px;padding:10px 13px;font-size:13.5px;margin:12px 0}
+.note b{font-weight:900}
+.timeline{list-style:none;margin:10px 0 0;padding:0}
+.timeline li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:0}
+.tdate{flex:none;width:118px;font-weight:900;color:var(--teal);font-size:13.5px;padding-top:1px}
+@media(max-width:520px){.tdate{width:92px}.hero-stats{grid-template-columns:repeat(2,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.src{font-size:13.5px;word-break:break-all}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;line-height:1.8}
+details.excl summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+.b-exam-official{background:var(--green-soft);color:var(--green)}
+.b-exam-outline{background:var(--blue-soft);color:var(--blue)}
+.b-exam-third{background:var(--amber-soft);color:var(--amber)}
+.b-exam-none{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.exam-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:720px){.exam-stats{grid-template-columns:repeat(4,1fr)}}
+.estat{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface2)}
+.estat b{display:block;font-size:23px;line-height:1.2;font-weight:900}
+.estat span{font-size:12.5px;color:var(--muted)}
+.estat.official b{color:var(--green)} .estat.outline b{color:var(--blue)}
+.estat.third b{color:var(--amber)}
+.exam-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.exam-card h3{margin:0;font-size:16.5px;line-height:1.4;font-weight:900}
+.exam-card.official{border-color:var(--green)}
+.exam-title{font-weight:700;font-size:14.5px}
+.exam-src{font-size:12.5px;color:var(--muted);word-break:break-all}
+.exam-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.exam-links a{flex:1;min-width:150px;text-align:center;border-radius:10px;padding:9px;
+  font-weight:700;font-size:14px;text-decoration:none;min-height:40px;
+  display:flex;align-items:center;justify-content:center;background:var(--teal);color:var(--teal-ink)}
+.exam-links a.alt{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.exam-links a.warnlink{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+@media(max-width:520px){.tab{font-size:13px;padding:9px 2px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>江苏高职提前招生院校汇总</h1>
+    <p>面向普通高中生（春招 / 单招）。以 <b>2026 年实际参加提前招生的院校</b>为基准逐校核查：合格考要求、校测科目与分值、录取构成、强势专业方向。核查日期 2026-12-24。<b>新增逐校真题/样题核查：</b>87 所中仅 7 所有公开官方真题/样题、3 所有大纲示例，其余为仅第三方模拟（非真题）或未找到公开真题，详见「真题/样题」页。</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>87 所</b><span>主表院校（省内 85 + 省外 2）</span></div>
+      <div class="hstat"><b>70 / 16 / 1</b><span>公办 / 民办 / 中外合作办学</span></div>
+      <div class="hstat"><b>6 类</b><span>校测模板 A–F 分类归总</span></div>
+      <div class="hstat"><b>19 所</b><span>校测模板待核（简章未明）</span></div>
+    </div>
+    <div class="alert"><b>2027 待更新：</b>2027 年的时间、参加院校名单与招生计划尚未公布，本页所有日期与要求均为 2026 年口径，只作参考。报考时以省教育考试院考生服务平台（gk.jseea.cn）和各校当年简章为准。字段标「待核 / 简章未明」的，是本次未核实到的，不要按其他学校推断。</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="页面分区">
+    <div class="tabs-inner" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="p-schools">院校筛选</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-templates">模板与练习</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-exams">真题/样题</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="p-timeline">时间线口径</button>
+    </div>
+  </nav>
+
+  <!-- ============ 院校筛选 ============ -->
+  <section class="panel on" id="p-schools">
+    <div class="filters">
+      <input class="search" id="q" type="search" placeholder="搜索校名、强势专业、校测科目…" aria-label="搜索院校">
+      <div class="fgrid">
+        <label>城市<select id="f-city"></select></label>
+        <label>办学性质<select id="f-nature"></select></label>
+        <label>强势方向<select id="f-dir"></select></label>
+        <label>区域<select id="f-region"></select></label>
+      </div>
+      <div class="chips" id="tpl-chips" aria-label="按校测模板筛选"></div>
+      <div class="chips" id="exam-chips" aria-label="按真题样题状态筛选"></div>
+      <div class="frow">
+        <span class="count" id="count"></span>
+        <span class="spacer"></span>
+        <button class="btn" id="reset" type="button">清除筛选</button>
+        <button class="btn" id="csv" type="button">导出当前筛选 CSV</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>没有符合条件的院校，试着放宽一个筛选条件。</div>
+    <p class="foot">区域分布：南京 13 · 苏锡常 33 · 苏中 18 · 苏北 21 · 省外 2（长沙民政职业技术学院、铁门关职业技术学院）。<br>
+    证据等级：强（官网/简章）43 所 · 中（简章转载）19 所 · 中（计划/公告列名）16 所 · 弱（第三方线索，待回官网复核）7 所 · 中（跨省/章程线索，待平台复核）2 所。标「弱」的院校务必回学校招生网核对后再报考。</p>
+  </section>
+
+  <!-- ============ 校测模板 ============ -->
+  <section class="panel" id="p-templates">
+    <div class="sec">
+      <h2>先看懂规则，再选模板练</h2>
+      <p>省教育厅只规定校测<b>须含与招生专业相关的职业适应性测试（职测）</b>，文化素质测试由学校自定。所以各校差异主要在四件事：文化科目组合、职测权重（20 分小权重 → 100 分等权重 → 纯职测）、是否加面试/专业加试、合格考折算是否计入总分。</p>
+      <p>主表 87 所按校测主类分：<b>A 语数+职测 22 所 · B 语数英+职测 29 所 · C 纯职测 17 所 · 待核 19 所</b>（另有面试 / 艺术 / 体育叠加，同一学校不同专业可跨类）。另有叫「综合素养 / 综合素质测试」的，本质仍是 A 或 B，按科目归类，不要按名称另算一类。</p>
+      <div class="note"><b>练习说明：</b>本页练习均为题型方向与自编示例，<b>不是真题</b>。逐校真题/样题核查结果见「真题/样题」页：仅 7 所有公开官方真题/样题、3 所有大纲示例；机构所称「真题 / 题库」未采信为真题。简章普遍只写科目、依据与职测范围，题型题量多数未公布——下文写「未公布」处不要当成某校的确定题型。</div>
+      <p><b>通用备考顺序：</b>① 先定目标校模板（A–F）与合格考门槛/折算，再配科目时长；未定校者按 B（语数英+职测）打底，兼容 A/C。② 职测通用模块：常识、逻辑、言语、法律安全、信息素养、职业情景、案例分析。③ 每周 1 次合卷限时 + 错题复盘；面试/艺术/体育单独排练。</p>
+    </div>
+
+    <div class="sec">
+      <div class="tpl-head"><div class="tpl-letter">A</div><div>
+        <h2>语数 + 职测</h2><p class="tpl-sub">含语数政、语+职变体 · 合卷笔试/机考，90–150 分钟 · 22 所</p></div></div>
+      <h3>代表院校（2026）</h3>
+      <ul>
+        <li><b>江阴职业技术学院</b>：语100+数100+职测50=250，机考120分钟；职测考人文素养、文化常识、思想政治、职业素养。普通类校测100分合格（空乘60、艺术80）。</li>
+        <li><b>徐州工业职业技术学院</b>：总200，语/数/职测占比40%/40%/20%（80/80/40），笔试150分钟；职测含时政、法律、逻辑、心理。要求10门合格。</li>
+        <li><b>江苏建筑职业技术大学</b>（职业本科招专科）：语80+数80+职测40=200，合卷机考90分钟；文化校测&lt;100无录取资格；总分另加合格考折算（合格1门10分）。</li>
+        <li><b>无锡工艺职业技术学院</b>：语120+数120+职测60=300，120分钟；艺术/中外合作变体为语120+职测60=180（无数学）。</li>
+        <li><b>盐城工业职业技术学院</b>：语120+数120+职测60=300，线下笔试150分钟。</li>
+        <li><b>江苏经贸职业技术学院</b>（称「综合素养测试」）：语/数/职测各100=300，同卷90分钟。</li>
+        <li>变体：扬州工业（语+数+思政+职测=200，分项未公布）；江苏旅游职业学院（语50+数50+思政30+职测70=200，<b>均为客观题</b>）；江苏农林（语含职测120+数含职测120=240，职测嵌入语数卷）。</li>
+      </ul>
+      <h3>考查内容</h3>
+      <p>语文：字词成语、病句、文言实虚词与翻译、古诗文默写/鉴赏、现代文阅读、语言运用、作文。数学：集合逻辑、函数、三角、数列、向量、立体几何、解析几何基础、概率统计（高中基础层）。职测：常识（人文/自然/法律/安全）、时政、逻辑推理、职业认知与态度、心理素养。题型题量多数学校未公布，仅江苏旅游明确客观题——按「选择/判断为主、可能含填空简答作文」全覆盖准备。</p>
+      <h3>练习清单（自编方向）</h3>
+      <ol>
+        <li>限时合卷模拟：按目标校分值配时，如90分钟300分型先易后难，预留检查。</li>
+        <li>语文：每天1篇阅读 + 文言翻译5句 + 默写；作文练「观点—理由—例子—回扣」提纲。</li>
+        <li>数学：公式默写卡 + 基础题限时（函数/三角/数列/概率各一组），错题按概念/计算/审题分类。</li>
+        <li>职测：常识判断、图形/数字推理、类比、逻辑判断、职业情景选择各练一组。</li>
+      </ol>
+      <h3>答题模板</h3>
+      <ul>
+        <li><b>作文：</b>标题点题 → 首段亮观点 → 两段论据（事例+分析）→ 联系职业/成长 → 结尾回扣；不堆名言。</li>
+        <li><b>数学解答：</b>写公式 → 代入 → 化简 → 结论带单位；不会的先写相关公式与第一步。</li>
+        <li><b>职测情景：</b>先排除违法/不安全/推诿选项，再选最主动沟通、留痕上报者（安全、合规、沟通、责任优先）。</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="tpl-head"><div class="tpl-letter">B</div><div>
+        <h2>语数英（/日）+ 职测</h2><p class="tpl-sub">含南通联合测试、职测合格判定变体 · 合卷笔试，120–180 分钟，职测多为 20–30 分 · 29 所</p></div></div>
+      <h3>代表院校（2026）</h3>
+      <ul>
+        <li><b>江苏信息职业技术学院</b>：语/数/英各100+职测20=320，一张综合卷150分钟；文化线普通170/艺术及中外合作140；总分另加合格考折算（合格10分、不合格6分，满分100）。</li>
+        <li><b>无锡商业职业技术学院</b>：语100+数100+英80+职测20=300，120分钟；普通校测线180、艺术150。</li>
+        <li><b>南通联合测试</b>（江苏工程 / 南通职业大学 / 南通科技 / 南通师范高等专科学校）：语100+数100+外语（英/日）80+职测20=300，笔试180分钟，<b>客观题：单选、多选、判断</b>，南通市教育考试院统一命题评卷。</li>
+        <li><b>南京科技职业学院</b>（职测合格判定变体）：语100+数120+英80=300，职测只判合格/不合格不计分，合并笔试180分钟；总分另加合格考折算（合格20分/门，满分200）。职测不合格的后果简章未写明，待核。</li>
+        <li><b>苏州农业职业技术学院</b>：语数英/日+职测=300（分项未公布），普通校测&lt;180不录取。</li>
+        <li><b>江苏食品药品职业技术学院</b>：语数英+综合素养合计200（分项未公布）；总分另加合格考折算100。</li>
+        <li><b>江苏卫生健康职业学院</b>：语/数/外各100+职测30=330（来源为媒体转载，须回校招生网核对）。</li>
+        <li>变体：江苏航空职业技术学院无语文，时政20%+数学20%+英语30%+职测30%，满分300。</li>
+      </ul>
+      <h3>考查要点</h3>
+      <p>南通联合测试明确全客观题，其他校题型多未公布。英语按高中课标准备：词汇语法、完形、阅读、翻译/写作方向都要练，不能因客观题样本就放弃写作。职测权重小（20–30分）但常设文化线/资格线，不能放弃。</p>
+      <h3>练习清单（自编方向）</h3>
+      <ol>
+        <li>英语：高频词、时态语态、非谓语、从句、完形、阅读限时；写作背「观点/建议/邀请」功能句并自编替换。</li>
+        <li>客观题专项（南通型）：多选宁缺毋滥、判断题找绝对化表述、涂卡/机考检查。</li>
+        <li>三科合卷配速：先做职测与英语阅读等确定性题，数学难题标记回跳。</li>
+      </ol>
+      <h3>答题模板</h3>
+      <ul>
+        <li><b>阅读：</b>先题干定位关键词 → 回原文找同义替换 → 排除无中生有/过度推断。</li>
+        <li><b>完形：</b>先通读抓主线，再按搭配/逻辑连接词/代词指代逐空验证。</li>
+        <li><b>写作：</b>称呼—目的—要点（first/second/finally）—结尾期待；保证时态与主谓一致。</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="tpl-head"><div class="tpl-letter">C</div><div>
+        <h2>纯职测（笔试 / 上机）</h2><p class="tpl-sub">内含文化基础/通识模块 · 职测 100–150 分，不单列语数英 · 17 所</p></div></div>
+      <h3>代表院校（2026）</h3>
+      <ul>
+        <li><b>南京城市职业学院</b>：校测即职业适应性测试，笔试150分（文化基础知识、通识知识、综合案例分析）；总分另加合格考折算130（语数外合格20分/门、其余10分/门）。普通≥9合格，艺术（美术）≥7合格且省统考≥150。</li>
+        <li><b>南京旅游职业学院</b>：其他专业纯职测150分（人文素养、文化常识、思想道德、心理健康）；空乘另面试100；合格考折算100。</li>
+        <li><b>江苏海事职业技术学院</b>：全员职测=上机（人文素养，100分，限时60分钟）×60%+面试（100分）×40%；合格考只作门槛（普通类须全部合格——简章表格需回官网复核）。</li>
+      </ul>
+      <h3>考查要点</h3>
+      <p>名义纯职测，实际含文化基础/通识/案例，不能只练职业倾向问卷。题型题量简章多未公布；海事上机60分钟、面试3题≤6分钟、准备≤5分钟（官方考核办法）。内容：人文/文化常识、思想道德、心理健康、法律安全、逻辑、案例分析、职业认知。</p>
+      <h3>练习清单（自编方向）</h3>
+      <ol>
+        <li>常识：历史文化、地理、科技、法律、安全、信息素养分类刷题并整理错因。</li>
+        <li>案例分析：给自编校园/实习情景，按「问题—原因—措施—反思」写150–300字。</li>
+        <li>心理/职业倾向：选真实、稳定、积极项，避免前后矛盾；不背「标准人格」。</li>
+      </ol>
+      <h3>答题模板</h3>
+      <ul>
+        <li><b>案例题：</b>先表态（安全/诚信优先）→ 分析影响 → 具体步骤（沟通、报告、补救）→ 总结提升。</li>
+        <li><b>常识题：</b>排除年代/地域/主体错位项；不确定时选表述最稳妥者。</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="tpl-head"><div class="tpl-letter">D</div><div>
+        <h2>笔试 / 职测 + 面试加试</h2><p class="tpl-sub">空乘、订单班、定制班，或全员面试 · 叠加在 A/B/C 之上</p></div></div>
+      <h3>代表院校（2026）</h3>
+      <ul>
+        <li><b>江阴职业技术学院空乘</b>：校测250+面试100，录取按校测/250×60%+面试/100×40%；面试考五官形体、视力、语言表达、中英文朗读、逻辑、心理、创新、才艺。</li>
+        <li><b>南京旅游职业学院空乘</b>：职测150+面试100，仅限第一专业报考。</li>
+        <li><b>江苏海事职业技术学院（全员）</b>：上机60%+面试40%，面试3题、≤6分钟、抽题准备≤5分钟。</li>
+        <li><b>无锡工艺职业技术学院订单班</b>：笔试300+面试50，必须第一志愿填报订单班，不参加面试不录取订单班。</li>
+        <li><b>江苏农林职业技术学院定制新农干</b>：校测240+面试100，语/数/面试各设合格线72/72/60；退役士兵纯面试。</li>
+        <li><b>江苏卫生健康职业学院订单班</b>：文化330+面试100（媒体转载，须回官网核对）。</li>
+      </ul>
+      <h3>练习与模板（自编方向）</h3>
+      <ol>
+        <li>自我介绍60–90秒：姓名学校 → 兴趣特长 → 为何选专业 → 能吃苦/守规矩的证据 → 入学计划；不编造经历。</li>
+        <li>情景问答：乘客/客户投诉、实习出错、团队分歧——「先安抚/止损 → 核实 → 按流程处理 → 上报复盘」。</li>
+        <li>空乘：中英文朗读、站姿微笑、才艺片段；身高视力等硬条件先自查简章建议值。</li>
+        <li>订单/定制：准备「为何接受订单/基层岗位、能否服从安排、职业规划」的真实回答。</li>
+      </ol>
+    </div>
+
+    <div class="sec">
+      <div class="tpl-head"><div class="tpl-letter">E</div><div>
+        <h2>艺术省统考 + 校测</h2><p class="tpl-sub">省统考成绩必须使用，不得以校考替代 · 合成比例各校不同</p></div></div>
+      <p>艺术类6类省统考：音乐、舞蹈、表（导）演、播音与主持、美术与设计、书法。省厅规定必须使用省统考成绩，不再单独组织专业测试。</p>
+      <ul>
+        <li><b>江苏信息职业技术学院</b>：合格考折算+职测20+文化300+美术省统考（原始分相加），艺术文化线140，省统考≥170，合格考≥8合格。</li>
+        <li><b>苏州农业职业技术学院</b>：省统考80%+校测20%，校测为语数英/日+职测300。</li>
+        <li><b>无锡商业职业技术学院</b>：文化/职测300+省统考，艺术满分600，校测线150，合格考须10合格，省统考达合格线。</li>
+        <li><b>江苏经贸职业技术学院</b>：省统考+综合素养300，艺术合格考≥7合格、美术省统考≥150。</li>
+        <li><b>南京城市职业学院</b>：合格考折算130+省统考+纯职测150。</li>
+        <li><b>盐城工业职业技术学院</b>：校测300（语数职）+省统考，艺术校测&lt;140或省统考低于省控线不录取。</li>
+      </ul>
+      <p><b>练习：</b>省统考按对应类别官方考试说明备考；校测文化按 A/B/C 对应模板练。特别注意文化线与合格考门槛——艺术生门槛通常低于普通类，但无锡商业要求10门全合格，不可一概而论。</p>
+    </div>
+
+    <div class="sec">
+      <div class="tpl-head"><div class="tpl-letter">F</div><div>
+        <h2>体育加试 + 校测</h2><p class="tpl-sub">学校自定专项测试方案（不使用艺术式省统考）</p></div></div>
+      <ul>
+        <li><b>盐城工业职业技术学院</b>：校测300（语120数120职60）+体育加试300；体育校测&lt;140或加试&lt;150不录取；合格考≥6合格。</li>
+        <li><b>扬州工业职业技术学院体育保健与康复</b>：笔试200（语数政职）+体育加试200，身体素质+专项五选一（田径/足球/棒垒球/男子篮球/跆拳道）；总分权重合格考20%+笔试20%+加试60%（简章表述，须回官网复核换算）。</li>
+        <li><b>南通师范高等专科学校</b>：联合校测300+部分专业加试；加试细目未在样本中核实，待核。</li>
+      </ul>
+      <p><b>练习：</b>按目标校加试办法练身体素质（速度/跳跃/耐力）与专项基本功；提前查报名表提交截止（常与志愿填报同步，逾期视为放弃）；文化校测不低于各校线。</p>
+    </div>
+  </section>
+
+
+  <!-- ============ 真题/样题 ============ -->
+  <section class="panel" id="p-exams">
+    <div class="sec">
+      <h2>各校校测真题 / 样题（逐校核查）</h2>
+      <p>2026-12-24 逐校检索学校官网/招生网及公开网络。多数学校的校测真题并不公开：<b>87 所里只有 7 所有可核验的公开真题/样题</b>。本页不整卷复制试卷，只写题型结构并链接原文件，点开即可看/下载原卷。</p>
+      <div class="exam-stats">
+        <div class="estat official"><b>7 所</b><span>有公开真题/样题（官方发布）</span></div>
+        <div class="estat outline"><b>3 所</b><span>有大纲示例（非真题）</span></div>
+        <div class="estat third"><b>42 所</b><span>仅模拟/第三方声称（非真题）</span></div>
+        <div class="estat"><b>35 所</b><span>未找到公开真题</span></div>
+      </div>
+      <div class="note"><b>别把模拟当真题：</b>第三方「历年真题」页面多为 150 道通用单选汇编，不同学校题目重复，可能与本校校测形式不符，未核验为本校真题，只能作通用练习。「未找到公开真题」只代表公开渠道未检索到可核验原件，不代表学校没考过；这类学校请按院校详情里的校测科目与分值、以及「模板与练习」页备考。注意年份：2024 年样题的卷面结构到 2026 年可能已变（如苏州工业园区职业技术学院）。</div>
+      <input class="search" id="eq" type="search" placeholder="搜索校名、试卷标题、题型…" aria-label="搜索真题样题">
+      <div class="chips" id="exam-page-chips" aria-label="按真题样题状态筛选"></div>
+      <div class="frow"><span class="count" id="ecount"></span></div>
+    </div>
+    <div class="grid" id="exam-grid"></div>
+    <div class="empty" id="exam-empty" hidden>没有符合条件的院校，试着换个状态或清空搜索。</div>
+    <p class="foot">链接均为检索到的原文件/原页面地址；官方样题以学校招生网 PDF 为主，转载链接须回学校招生网核对。2027 年校测形式以各校当年简章与校测公告为准。</p>
+  </section>
+
+  <!-- ============ 时间线与口径 ============ -->
+  <section class="panel" id="p-timeline">
+    <div class="sec">
+      <h2>2026 时间线（2027 待更新）</h2>
+      <div class="note"><b>2027 时间、名单、计划尚未公布</b>，不得把 2026 日期当 2027 承诺。下表是 2026 实际安排，供 2027 届提前规划节奏。</div>
+      <ul class="timeline">
+        <li><span class="tdate">2026-01-11</span><span>省教育厅发通知：苏教考函〔2026〕1号《省教育厅关于做好江苏省2026年高职院校提前招生改革试点工作的通知》。</span></li>
+        <li><span class="tdate">1月25日前</span><span>各校简章报省级教育行政部门审核后公布。简章须明确报考条件、专业计划、校测方案、录取规则、收费等。</span></li>
+        <li><span class="tdate">计划上限</span><span>提前招生原则上 ≤ 本校年度总计划 50%；「3+2」分段培养安排在提前招生者 ≤ 该项目总计划 30%，且该专业不再安排统招批次；可安排中外合作、3+2。</span></li>
+        <li><span class="tdate">3月12–14日</span><span><b>第一轮申请</b>：只能报 <b>1 所院校、6 个专业</b>，须明确调剂意向；14日17:00截止（12/13日8:30–22:00、14日8:30–17:00）。平台：gk.jseea.cn。</span></li>
+        <li><span class="tdate">3月16日前</span><span>省教育考试院向学校提供合格考成绩（合格/不合格）与综合素质评价；原则上学校不得要求考生额外材料。</span></li>
+        <li><span class="tdate">4月3日前</span><span>第一轮校测完成并按规则录取（各校实际校测多在3月21–29日）。</span></li>
+        <li><span class="tdate">4月7日前</span><span>拟录取数据上报省教育考试院备案。</span></li>
+        <li><span class="tdate">4月13日前</span><span>公布第二轮未完成计划的学校/专业。</span></li>
+        <li><span class="tdate">4月14日</span><span><b>第二轮申请</b> 9:00–15:00：未录取且符合条件者再报 1 所、6 个专业；已完成计划的学校/专业不再参加第二轮。</span></li>
+        <li><span class="tdate">4月27日前</span><span>第二轮校测与拟录取上报备案完成。</span></li>
+        <li><span class="tdate">录取后果</span><span>已被提前招生录取者<b>不再参加6月普通高考和任何其他录取</b>；确需参加高考须书面申请获批，但不得再参加录取；7月10日后可申请高考成绩证明。</span></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2>报考前必须知道的四条</h2>
+      <ul>
+        <li><b>合格考：</b>语、数、外、思政、历史、地理、物理、化学、生物、信息技术 <b>10 门须参加并取得成绩</b>（退役士兵除外）——<b>不等于 10 门全合格</b>。合格门数门槛与折算由各校定：样本中普通类 6–10 门合格不等，艺术/体育/空乘常更低；折算有合格10分/门、语数外加权、不合格给6分等多种。逐校看本页院校详情。</li>
+        <li><b>校测：</b>须含与招生专业相关的职业适应性测试，文化素质测试由学校自定；鼓励联合命题/校测（如南通联合测试）。除体育测试外在标准化考场、全程录音录像；面试每组评委原则上≥5人；须提供成绩复核。校测费样本多为60元/生，加试/面试另收60元者有之。</li>
+        <li><b>艺术/体育：</b>艺术6类省统考必须使用省统考成绩，不再单独组织专业测试；体育类由学校自定专业测试方案。</li>
+        <li><b>体检：</b>提前招生考生须参加高考体检（报名地县级及以上招考机构组织）。退役士兵单列计划/单独考核/单独录取，合格考不作统一要求。</li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <h2>为什么网上有 72 / 91 / 96 / 99 四个数字？</h2>
+      <p>官方从未在公开通知中公布「参加提前招生院校总数」，问答只说登录考生服务平台后查看参加院校名单。任何总数都须注明口径，不能互相替代。本页主表 <b>87 所</b>是逐校核查到 2026 简章/公告/计划列名后入表的口径。</p>
+      <table>
+        <tr><th style="width:74px">数字</th><th>口径</th></tr>
+        <tr><td><b>72 所</b></td><td>第三方按各校2026简章整理的报考数据表（含外省3所）；页面表格行数据未能逐行提取核对，只能作线索，不能作官方参加数。</td></tr>
+        <tr><td><b>91 所</b></td><td>江苏专科层次高等学校总数（省属39、市县属28、央企1、民办22、中外合作1），是「有资格申请参加」的省内池子，不等于实际参加数。</td></tr>
+        <tr><td><b>96 所</b></td><td>91专科 + 5所仍招专科的职业本科（无锡职业技术大学、苏州职业技术大学、扬州职业技术大学、江苏建筑职业技术大学、常州信息职业技术大学）。</td></tr>
+        <tr><td><b>99 所</b></td><td>96 + 3所外省，是「院校招生网链接库」口径，不是2026参加提前招生数；外省3校参加江苏提前招生的简章本次未全部核实。</td></tr>
+      </table>
+      <p>差异原因：资格池≠实际参加；职业本科升格后是否计入；外省院校是否计入；在册停招/旧校名造成重复或误计；第二轮参加校是第一轮子集，不能两轮相加。</p>
+      <details class="excl">
+        <summary>未入主表的 14 所（停招 / 排除 / 待核）</summary>
+        <div id="excluded"></div>
+      </details>
+    </div>
+
+    <div class="sec">
+      <h2>来源</h2>
+      <ul class="src">
+        <li>省教育厅苏教考函〔2026〕1号：<a href="https://jyt.jiangsu.gov.cn/art/2026/1/12/art_58320_11716451.html" target="_blank" rel="noopener">jyt.jiangsu.gov.cn/art/2026/1/12/art_58320_11716451.html</a></li>
+        <li>2026提前招生工作问答：<a href="https://www.chsi.com.cn/gkxx/zc/ss/202603/20260312/2293450152.html" target="_blank" rel="noopener">chsi.com.cn/gkxx/zc/ss/202603/20260312/2293450152.html</a></li>
+        <li>江苏省普通高等学校名单（2026-03-05）：<a href="https://jyt.jiangsu.gov.cn/art/2026/3/5/art_77627_10220590.html" target="_blank" rel="noopener">jyt.jiangsu.gov.cn/art/2026/3/5/art_77627_10220590.html</a></li>
+        <li>每所院校的官网/简章链接见「院校筛选」中该校详情；转载链接须回学校招生网核对完整版。</li>
+      </ul>
+      <h3>仍未核实的点</h3>
+      <ul>
+        <li>2026实际参加提前招生院校的官方总数与完整名单（平台登录后可见，公开渠道未找到）。</li>
+        <li>多数学校校测的题型/题量/分项分值简章未公布，须查各校校测实施方案/公告。</li>
+        <li>真题/样题：87 所中 7 所有公开官方真题/样题、3 所有大纲示例、42 所仅有第三方模拟/声称（非真题）、35 所未找到公开真题（2026-12-24 逐校检索官网/招生网及公开网络）。未找到只代表公开渠道未检索到可核验原件，不代表学校没考过。</li>
+        <li>个别院校细节（如南京科技职业学院职测不合格后果、江苏海事合格考门槛、扬州工业体育权重换算）须回官网原文复核，详情中已标注。</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="foot">数据核查日期 2026-12-24 · 以 2026 年实际参加院校为基准<br>报考以省教育考试院考生服务平台（gk.jseea.cn）与各校当年简章为准</p>
+</div>
+
+<script>
+var DATA = {"rows": [{"院校": "南京交通职业技术学院", "城市/校区": "南京·江宁龙眠大道629号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "路桥、汽车、轨道、运输", "2026提前招生状态": "参加（2026校测考生须知）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "B 语数英+职测 + 体育加试", "校测科目与分值": "语数外综合测试+职测笔试，分值待核", "形式与时长": "笔试180分钟（2026-03-22 14:00-17:00）", "录取总分构成": "简章未明/待核", "特殊专业测试": "地铁订单班/空乘/体育特长加试（2025年口径，2026待核）", "备注": "2026分值/合格门数未核实，不以2025数据填充", "学费区间": "文科4700/理工工科5300/艺术6800（2026普通章程）", "官网/简章链接": "https://www.jszs.com/uploads/file/202603/17/1773712908101651.docx", "城市": "南京", "区域": "南京", "强势方向分类": "交通航运航空", "证据等级": "中（计划/公告列名）"}, {"院校": "南京信息职业技术学院", "城市/校区": "南京·栖霞仙林文澜路99号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "双高B档、国家示范骨干、省高水平/卓越", "强势专业方向": "电子信息、通信、集成电路", "2026提前招生状态": "参加（2026简章）", "合格考要求（几门/折算）": "10门参加并取得成绩；最低合格门数简章未明/待核；艺术类省统考≥150", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "语150+数200+外150+职测100=600", "形式与时长": "笔试150分钟", "录取总分构成": "以校测成绩+政策加分为主（简章片段不完整，待核全）", "特殊专业测试": "艺术类省统考", "备注": "第三方称零合格门槛，未核实不采", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.njcit.cn/_upload/article/files/2d/a5/00ae1aed4cf691f0b1cd41e7bfc8/4ff23bae-a013-4e40-9ae0-806fa2ffb273.pdf", "城市": "南京", "区域": "南京", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "南京城市职业学院", "城市/校区": "南京·溧水高山路1号（三年制全在溧水）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "2个省高水平专业群", "强势专业方向": "数字文创、财商、智能工程、康养", "2026提前招生状态": "参加（官网2026简章）", "合格考要求（几门/折算）": "普通类≥9合格；艺术（美术）≥7合格+省统考≥150；折算满分130（语数外20/门、其余10/门）", "校测模板类型": "C 纯职测 + 艺术省统考", "校测科目与分值": "职测笔试满分150（文化基础、通识、综合案例，分项未明）", "形式与时长": "笔试，时长待核", "录取总分构成": "合格折算130+校测150+加分（艺术加省统考）", "特殊专业测试": "艺术类省统考", "备注": "", "学费区间": "文科4700/工科5300/艺术6800/康复治疗6200/传播与策划6800", "官网/简章链接": "https://www.ncc.edu.cn/2026/0212/c5109a58798/page.htm", "城市": "南京", "区域": "南京", "强势方向分类": "装备制造与工科", "证据等级": "强（官网/简章）"}, {"院校": "南京旅游职业学院", "城市/校区": "南京·江宁月华西路1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省唯一旅游类示范、省双高建设单位", "强势专业方向": "旅游、酒店、烹饪、空乘", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通/艺术均≥9合格；折算10分/门满分100", "校测模板类型": "C 纯职测 + 含面试加试", "校测科目与分值": "职测笔试满分150（人文素养、文化常识、思想道德、心理健康）", "形式与时长": "笔试，时长待核", "录取总分构成": "合格折算+校测+加分（空乘含面试；艺术加省统考）", "特殊专业测试": "空乘面试100（仅第一专业报考）", "备注": "大学志转载", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_74/2026/jianzhang-2026.html", "城市": "南京", "区域": "南京", "强势方向分类": "旅游酒店", "证据等级": "中（简章转载）"}, {"院校": "南京机电职业技术学院", "城市/校区": "南京·高淳鹿鸣大道33号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "机械设计与制造、机电一体化省高水平专业群", "强势专业方向": "航天低空、物联网、机电", "2026提前招生状态": "参加（江苏招生考试网2026录取分数条目）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026简章原文未检索到，不以2024数据填充", "学费区间": "文科4700/工科5300/艺术6800（2026普通章程）", "官网/简章链接": "简章未明/待核", "城市": "南京", "区域": "南京", "强势方向分类": "装备制造与工科", "证据等级": "中（计划/公告列名）"}, {"院校": "南京科技职业学院", "城市/校区": "南京·江北新区欣乐路188号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "国家示范骨干、省首批示范、省双高建设单位", "强势专业方向": "化工材料、智能制造、信息", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通类10合格；艺术类≥4合格+美术统考合格；折算合格20分/门满分200", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "文化语100+数120+英80=300；职测合格/不合格", "形式与时长": "笔试180分钟", "录取总分构成": "文化300+合格折算200+加分（艺术另加省统考）", "特殊专业测试": "艺术类省统考", "备注": "大学志转载简章；招生网njpi.edu.cn/zjb", "学费区间": "工科5300、艺术6800（计划表）", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_41/2026/jianzhang-2026.html", "城市": "南京", "区域": "南京", "强势方向分类": "信息技术", "证据等级": "中（简章转载）"}, {"院校": "南京铁道职业技术学院", "城市/校区": "南京·浦口珍珠南路65号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省高水平、国家优质、双高建设单位", "强势专业方向": "轨道交通", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "10合格", "校测模板类型": "B 语数英+职测", "校测科目与分值": "文化语100+数120+英80=300；职测合格性（≤6分不合格）", "形式与时长": "笔试合并180分钟", "录取总分构成": "文化300+加分；职测不合格不录取", "特殊专业测试": "轨道类色盲不录取、色弱慎报", "备注": "教育在线转载", "学费区间": "计划表5300等，区间待核", "官网/简章链接": "https://gaokao.eol.cn/jiang_su/dongtai/202602/t20260211_2719184.shtml", "城市": "南京", "区域": "南京", "强势方向分类": "交通航运航空", "证据等级": "中（简章转载）"}, {"院校": "江苏卫生健康职业学院", "城市/校区": "南京·浦口校区", "办学性质": "公办", "层次": "专科（医学类）", "双高/示范等身份": "省级示范", "强势专业方向": "临床/预防/中医/针灸推拿（国控）、护理、药学、医学检验", "2026提前招生状态": "参加（2026填报指导，计划1200人27专业）", "合格考要求（几门/折算）": "普通专业≥8合格；临床/预防/中医/针灸推拿须10合格；赋分10分/门满分100", "校测模板类型": "B 语数英+职测 + 含面试加试", "校测科目与分值": "语100+数100+外100+职测30=330", "形式与时长": "笔试，时长待核", "录取总分构成": "合格赋分+校测+加分（满分430）", "特殊专业测试": "老年保健与管理（家和订单班）面试加试100；多数专业不招色盲色弱", "备注": "腾讯新闻转学校填报指导", "学费区间": "简章未明/待核", "官网/简章链接": "https://news.qq.com/rain/a/20260310A03YAG00", "城市": "南京", "区域": "南京", "强势方向分类": "医药卫生", "证据等级": "中（计划/公告列名）"}, {"院校": "江苏城市职业学院", "城市/校区": "南京·应天/古平岗/定淮门校区（一年级拟至浦口桥林新校区待批）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "商科、建筑、信息、环境生态、设计", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通类≥8合格；艺术类≥4合格+美术统考成绩；合格赋分参与排序（细则待核）", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "语40+数30+英30+职测50=150", "形式与时长": "闭卷笔试150分钟", "录取总分构成": "待核全", "特殊专业测试": "艺术类省统考", "备注": "大学志转载", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_70/2026/jianzhang-2026.html", "城市": "南京", "区域": "南京", "强势方向分类": "建筑城乡建设", "证据等级": "中（简章转载）"}, {"院校": "江苏海事职业技术学院", "城市/校区": "南京·江宁格致路309号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "航海、轮机、船舶", "2026提前招生状态": "参加（2026简章+官网预录取，计划1060人）", "合格考要求（几门/折算）": "10门全部合格；艺术类须美术统考成绩", "校测模板类型": "C 纯职测 + 含面试加试", "校测科目与分值": "职测上机（人文素养）+面试，满分100=上机×60%+面试×40%", "形式与时长": "上机+面试，时长待核", "录取总分构成": "职测100+加分（艺术加省统考）", "特殊专业测试": "航海/轮机/船舶电子电气色觉听力体检要求", "备注": "预录取https://zs.jmi.edu.cn/ac/79/c4093a109689/page.htm", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.gx211.cn/ueditor/php/upload/video/20260224/1771898231723321.pdf", "城市": "南京", "区域": "南京", "强势方向分类": "交通航运航空", "证据等级": "强（官网/简章）"}, {"院校": "江苏经贸职业技术学院", "城市/校区": "南京·江宁龙眠大道180号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "国家示范骨干、省首批示范、省高水平卓越、双高建设单位", "强势专业方向": "商贸、会计金融、健康养老、数字媒体", "2026提前招生状态": "参加（2026简章，含退役士兵单列）", "合格考要求（几门/折算）": "普通类10合格；艺术类7合格+美术统考≥150；折算仅同分排序（语数外50/门、物史25/门、其他10/门）", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "语100+数100+职测100=300（无英语笔试）", "形式与时长": "同卷笔试90分钟", "录取总分构成": "综合素养300+加分（艺术加省统考）", "特殊专业测试": "艺术类省统考", "备注": "招生网zb.jvic.edu.cn；学费计划表文科4700等未核全", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.gx211.cn/ueditor/php/upload/video/20260213/1770963714852674.pdf", "城市": "南京", "区域": "南京", "强势方向分类": "医药卫生", "证据等级": "中（计划/公告列名）"}, {"院校": "南京视觉艺术职业学院", "城市/校区": "南京·溧水柘宁东路116号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "无", "强势专业方向": "影视传媒、艺术设计、音乐舞蹈", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "10门有成绩；合格10不合格6满分100", "校测模板类型": "C 纯职测 + 含面试加试/艺术省统考", "校测科目与分值": "职业适应性面试100", "形式与时长": "面试+笔试待核", "录取总分构成": "普通综合=(合格考/100*60%+校测/100*40%)*100；艺术50/30/20", "特殊专业测试": "艺术省统考、面试", "备注": "URL路径含旧年份字样但内容为2026简章", "学费区间": "20000", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_69/zhangcheng/zhangcheng-2021.html", "城市": "南京", "区域": "南京", "强势方向分类": "艺术传媒", "证据等级": "中（简章转载）"}, {"院校": "正德职业技术学院", "城市/校区": "南京·江宁将军大道18号一带", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "电子信息、机电、经管、艺术设计", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "10门参加取得成绩（最低门数未明）；赋分合格10/不合格0满分100", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "语50+数50+职测50=150", "形式与时长": "笔试，时长待核；校测设合格线", "录取总分构成": "合格赋分+校测+加分（艺术加美术统考）", "特殊专业测试": "艺术类美术统考", "备注": "大学志转载", "学费区间": "文科16000/工科18000/艺术20000", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_42/2026/jianzhang-2026.html", "城市": "南京", "区域": "南京", "强势方向分类": "艺术传媒", "证据等级": "中（简章转载）"}, {"院校": "常州信息职业技术大学（2026提前招生时为常州信息职业技术学院）", "城市/校区": "常州·科教城（地址待核）", "办学性质": "公办", "层次": "专科（2026年5月后升格常州信息职业技术大学，提前招生时为专科）", "双高/示范等身份": "国家双高计划建设单位、全国首家江苏唯一信息类国家示范性高职", "强势专业方向": "信息技术、智能制造、数字经济、工业软件、集成电路", "2026提前招生状态": "参加（新华日报2026速读+缴费须知，计划1401人）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "B 语数英+职测", "校测科目与分值": "第三方称语数英各50+职测150=300（待核）", "形式与时长": "第三方称105分钟（待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "简章原文未检索到；分值仅培训机构转引，须以官网zsjy.ccit.js.cn为准；2026年5月后升格为常州信息职业技术大学，提前招生时校名为常州信息职业技术学院", "学费区间": "简章未明/待核", "官网/简章链接": "https://c.m.163.com/news/a/KNND3MO305568W0A.html", "城市": "常州", "区域": "苏锡常", "强势方向分类": "信息技术", "证据等级": "中（计划/公告列名）"}, {"院校": "常州工业职业技术学院", "城市/校区": "常州·武进鸣新中路28号（科教城）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "电气自动化、新能源汽车、工业互联网、大数据、会计", "2026提前招生状态": "参加（证据弱：第三方称2026提前2650人、普通类9合格）", "合格考要求（几门/折算）": "第三方称普通类9合格（待核）", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026简章原文未检索到，不以2023数据填充", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.sohu.com/a/1103813173_123033266", "城市": "常州", "区域": "苏锡常", "强势方向分类": "装备制造与工科", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "常州工程职业技术学院", "城市/校区": "常州（地址待核）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "首批中国特色高水平高职（双高）", "强势专业方向": "智能制造、轨道交通、新材料、新医药、检验检测、智能建造", "2026提前招生状态": "参加（2026填报指导，计划2500人35专业，代码1252）", "合格考要求（几门/折算）": "普通类10合格；体育类≥6合格", "校测模板类型": "A 语数+职测 + 体育加试", "校测科目与分值": "语100+数100+职测100=300", "形式与时长": "闭卷笔试120分钟（2026-03-28）", "录取总分构成": "总分=校测+政策加分", "特殊专业测试": "体育类（加试细则待核）", "备注": "扬子晚报填报指导转学校口径；招生网zsjy.czie.edu.cn", "学费区间": "简章未明/待核", "官网/简章链接": "https://finance.sina.cn/2026-03-09/detail-inhqizzu7134384.d.html", "城市": "常州", "区域": "苏锡常", "强势方向分类": "医药卫生", "证据等级": "中（计划/公告列名）"}, {"院校": "常州幼儿师范高等专科学校", "城市/校区": "常州·武进常武中路28号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "师范、艺术", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通类师范≥8合格；普通类其他≥5合格；艺术类≥5合格；折算合格10/不合格5满分100", "校测模板类型": "A 语数+职测（含语+职变体） + 含面试加试/艺术省统考", "校测科目与分值": "综合文化素质笔试总分400含合格折算100，科目语+外（英/日）+职测（分项未明）；面试400", "形式与时长": "笔试+面试，时长待核", "录取总分构成": "普通类=综合文化素质+面试+加分；艺术类=综合文化素质+省统考+加分", "特殊专业测试": "面试（动作协调、信息处理、沟通、审美艺术表现、自我管理）；艺术省统考合格视为加试合格", "备注": "URL路径含2025字样但内容为2026简章", "学费区间": "文科4700/艺术6800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_90/2025/zhangcheng-2025.html", "城市": "常州", "区域": "苏锡常", "强势方向分类": "师范教育", "证据等级": "中（简章转载）"}, {"院校": "常州机电职业技术学院", "城市/校区": "常州（地址待核）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "机械制造、数控、工业机器人、模具、电气自动化", "2026提前招生状态": "参加（2026提前招生计划表，代码1254）", "合格考要求（几门/折算）": "第三方称2026普通类10合格（待核）", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "现场工程师班（计划表备注）", "备注": "2026简章原文未检索到，不以2025数据填充", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_58/2026/jihua-2026.html", "城市": "常州", "区域": "苏锡常", "强势方向分类": "装备制造与工科", "证据等级": "中（计划/公告列名）"}, {"院校": "常州纺织服装职业技术学院", "城市/校区": "常州·武进滆湖中路53号（科教城）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "纺织服装、复合材料、数字媒体、机电等", "2026提前招生状态": "参加（新华日报2026速读列名，计划2135人口径待核）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026提前简章原文未检索到", "学费区间": "4700起（2026普通章程口径，区间待核）", "官网/简章链接": "https://c.m.163.com/news/a/KNND3MO305568W0A.html", "城市": "常州", "区域": "苏锡常", "强势方向分类": "装备制造与工科", "证据等级": "中（计划/公告列名）"}, {"院校": "江苏城乡建设职业学院", "城市/校区": "常州·钟楼邹区殷村职教园和裕路1号（殷村校区）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "建筑工程、智能建造、工程造价、园林、环境工程", "2026提前招生状态": "参加（官网2026校测须知）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "A 语数+职测", "校测科目与分值": "语文、数学、职业适应性测试笔试（分值待核）", "形式与时长": "笔试120分钟（2026-03-21 9:00-11:00）", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026简章原文未检索到", "学费区间": "多数专业5300、个别最高16000（2026计划口径第三方转述，待核）", "官网/简章链接": "https://zsw.jscc.edu.cn/attachment/sites/item/2026_03/19_11/0458536981b97f3c.pdf", "城市": "常州", "区域": "苏锡常", "强势方向分类": "建筑城乡建设", "证据等级": "强（官网/简章）"}, {"院校": "无锡商业职业技术学院", "城市/校区": "无锡·钱胡路809号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "首批国家双高计划高水平专业群、国家优质、省中国特色高水平建设单位", "强势专业方向": "会计、市场营销、电子商务等商贸类", "2026提前招生状态": "参加（2026简章转载，代码1212）", "合格考要求（几门/折算）": "普通类及艺术类均须10合格；艺术类美术统考不低于省合格线；合格考不折算（简章未明折算）", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "校测300：语100+数100+英80+职测20；普通类控制线180、艺术类150", "形式与时长": "笔试120分钟（3月22日9:00-11:00）", "录取总分构成": "普通类=校测+加分；艺术类=校测+美术统考+加分（满分600口径）", "特殊专业测试": "艺术类美术统考", "备注": "大学志转载https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_31/2026/jianzhang-2026.html", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.jszs.com/n/476827.html", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "经贸管理", "证据等级": "中（简章转载）"}, {"院校": "无锡城市职业技术学院", "城市/校区": "无锡·惠山钱藕路12号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "贸易金融、会计、旅游、建筑环境、影视设计等（45专业11专业群）", "2026提前招生状态": "参加（2026简章转载，代码1214）", "合格考要求（几门/折算）": "普通类10合格；艺术类≥6合格+艺术统考成绩；折算合格10/不合格0满分100", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "文化语75+数75=150，职测50，总分200", "形式与时长": "笔试120分钟", "录取总分构成": "普通类=合格折算+校测+加分；艺术另加省统考", "特殊专业测试": "艺术类省统考", "备注": "计划表https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_60/2026/jihua-2026-1.html", "学费区间": "4700-6800（计划表：文科4700/工科5300/影视编导6800）", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_60/2026/zhangcheng-2026.html", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "建筑城乡建设", "证据等级": "中（简章转载）"}, {"院校": "无锡工艺职业技术学院", "城市/校区": "无锡·宜兴荆邑南路99号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "陶瓷、材料、服装、空间环境设计等", "2026提前招生状态": "参加（2026简章转载+官网校测须知）", "合格考要求（几门/折算）": "普通类/现场工程师/订单班≥8合格；艺术（美术）≥6合格+美术统考≥175；中外合作≥5合格+美术统考≥150；赋分合格10/不合格5满分100", "校测模板类型": "A 语数+职测 + 含面试加试", "校测科目与分值": "普通类语120+数120+职测60=300；艺术/中外合作语120+职测60=180", "形式与时长": "笔试120分钟（2026-03-21 8:30-10:30）", "录取总分构成": "普通/现场工程师=合格赋分+校测+加分；订单班另加面试；艺术/中外合作构成待核全", "特殊专业测试": "订单班面试50（须第一志愿）", "备注": "校测须知https://zsxx.wxgyxy.edu.cn/__local/C/06/C9/1A05B173CDF0525E29A258FDD54_CF1C54DD_A65DF.pdf", "学费区间": "文科4700/工科5300/艺术6800/中外合作19800", "官网/简章链接": "https://www.jszs.com/n/476826.html", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "综合类", "证据等级": "中（简章转载）"}, {"院校": "无锡师范高等专科学校", "城市/校区": "无锡·惠山区园区南路1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "学前教育、音乐/美术教育、数字媒体、商务英语等", "2026提前招生状态": "参加（五校联合命题校测公告列名）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "B 语数英+职测", "校测科目与分值": "联合笔试语数外+职测总分300（分项待核）", "形式与时长": "笔试+加试（联合校测2026-03-21口径，待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "师范类语言、形体加试（联合校测口径，待核）", "备注": "盐城幼专官网公告列无锡师范为联合组织学校；本校2026简章原文未检索到，不以2025数据填充", "学费区间": "4700（2026普通章程口径，提前学费待核）", "官网/简章链接": "https://zsjyc.yyz.edu.cn:443/2026/0315/c1463a26585/page.htm", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "师范教育", "证据等级": "中（计划/公告列名）"}, {"院校": "无锡科技职业学院", "城市/校区": "无锡·新吴区新锡路8号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省双高建设单位", "强势专业方向": "物联网AI、集成电路、智能制造、商科、文旅、数字艺术", "2026提前招生状态": "参加（官网2026简章，代码1213）", "合格考要求（几门/折算）": "10门全部合格；艺术类不招生", "校测模板类型": "B 语数英+职测", "校测科目与分值": "综合素质考试总分300（职测+语数英，分项未明），160分资格线", "形式与时长": "笔试（2026-03-22），时长待核", "录取总分构成": "考核总成绩=综合素质考试+政策加分", "特殊专业测试": "无", "备注": "", "学费区间": "文科4700/工科5300", "官网/简章链接": "https://zsb.wxstc.cn/info/1070/2065.htm", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "艺术传媒", "证据等级": "强（官网/简章）"}, {"院校": "江苏信息职业技术学院", "城市/校区": "无锡·惠山钱藕路1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "双高建设单位", "强势专业方向": "物联网、电子信息、智能制造", "2026提前招生状态": "参加（官网2026简章）", "合格考要求（几门/折算）": "物联网应用技术（中外合作）和艺术类≥8合格，其他10合格；艺术类美术统考≥170；赋分合格10/不合格6满分100", "校测模板类型": "B 语数英+职测 + 含面试加试", "校测科目与分值": "校测320：职测20+文化语数英各100=300；文化线中外合作/艺术140、其他普通类170", "形式与时长": "笔试综合卷150分钟（2026-03-22 9:00-11:30）", "录取总分构成": "普通类=合格赋分+职测+文化+加分；艺术另加美术统考；现场工程师班另加面试100", "特殊专业测试": "现场工程师班面试100（4分钟）", "备注": "教育在线转载https://gaokao.eol.cn/jiang_su/dongtai/202602/t20260224_2719550.shtml", "学费区间": "简章未明/待核", "官网/简章链接": "https://zsxx.jsit.edu.cn/info/1036/1717.htm", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "江阴职业技术学院", "城市/校区": "无锡·江阴（地址待核）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "机电、电子信息、经管、空乘等（待核）", "2026提前招生状态": "参加（官网2026简章）", "合格考要求（几门/折算）": "普通类（含现场工程师班）10合格；空乘6合格；艺术类8合格+艺术省统考；合格考不折算（简章未明）", "校测模板类型": "A 语数+职测 + 含面试加试", "校测科目与分值": "语100+数100+职测50=250；合格线普通类100、空乘60、艺术80", "形式与时长": "机考120分钟（第一轮2026-03-28）", "录取总分构成": "普通类=校测+加分；空乘=校测/250×60%+面试/100×40%+加分；艺术=校测+美术统考+加分", "特殊专业测试": "空乘职业适应性面试100", "备注": "", "学费区间": "简章未明/待核", "官网/简章链接": "https://zsb.jypc.edu.cn/info/1047/5113.htm", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "无锡南洋职业技术学院", "城市/校区": "无锡·滨湖区山水西路88号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "汽车、智能装备与信息、经管等", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "10门有成绩；合格10不合格9满分100", "校测模板类型": "C 纯职测 + 艺术省统考", "校测科目与分值": "职业适应性测试100", "形式与时长": "机考（第一轮2026-03-21），时长待核", "录取总分构成": "合格考折算+职测+政策加分；艺术另加省统考", "特殊专业测试": "艺术省统考", "备注": "大学志转载https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_44/2026/jianzhang-2026.html", "学费区间": "文科16000/理工18000/医学艺术20000", "官网/简章链接": "https://www.jszs.com/n/476849.html", "城市": "无锡", "区域": "苏锡常", "强势方向分类": "信息技术", "证据等级": "中（简章转载）"}, {"院校": "苏州百年职业学院", "城市/校区": "苏州·工业园区仁爱路1号", "办学性质": "中外合作办学", "层次": "专科", "双高/示范等身份": "国内首所中外合作高职（校方口径）", "强势专业方向": "商科、艺术设计等", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "10门取得成绩（最低门数未明）；广告艺术设计/数字媒体艺术设计须美术统考成绩；折算合格10/不合格5满分100", "校测模板类型": "C 纯职测 + 艺术省统考", "校测科目与分值": "职测满分100（思政时政、人文社科、自然科学）", "形式与时长": "形式/时长未明", "录取总分构成": "合格折算+职测+加分（艺术加省统考）", "特殊专业测试": "艺术类美术统考", "备注": "江苏招生考试网转载", "学费区间": "电子商务/市场营销/商务英语22000、其他26000", "官网/简章链接": "https://www.jszs.com/n/476810.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "艺术传媒", "证据等级": "中（简章转载）"}, {"院校": "沙洲职业工学院", "城市/校区": "苏州·张家港福新路1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "机电、土木建筑、化工、经贸", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通类≥9合格（现场工程师班10合格）；艺术类≥6合格+美术统考；折算满分100（语数外合格15/不合格3，物史10/3，其他7/3）", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "语75+数75+职测50=200", "形式与时长": "笔试150分钟", "录取总分构成": "合格折算+校测+加分（艺术加省统考）；普通类总分<160、艺术类<300不录取", "特殊专业测试": "艺术类美术统考", "备注": "大学志转载", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_12/2026/jianzhang-2026.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "建筑城乡建设", "证据等级": "中（简章转载）"}, {"院校": "苏州信息职业技术学院", "城市/校区": "苏州·吴江鲈乡南路1237号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "计算机网络、电子信息省高水平专业群", "强势专业方向": "通信、智能制造、人工智能、财经", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "≥8合格；赋分10分/门满分100", "校测模板类型": "B 语数英+职测", "校测科目与分值": "笔试总分300：文化语数英280+职测（信息技术）20（分项未明）；校测<160不录取", "形式与时长": "笔试，时长待核", "录取总分构成": "合格赋分+校测+加分", "特殊专业测试": "无（简章未明）", "备注": "江苏招生考试网转载", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.jszs.com/n/476819.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "经贸管理", "证据等级": "中（简章转载）"}, {"院校": "苏州健雄职业技术学院", "城市/校区": "苏州·太仓", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省示范、省双高建设单位", "强势专业方向": "机电、汽车、电子、经管、生物医药", "2026提前招生状态": "参加（证据弱：第三方2026单招宣传，代码1279）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026简章原文未检索到，不以2025数据填充", "学费区间": "简章未明/待核", "官网/简章链接": "简章未明/待核", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "医药卫生", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "苏州农业职业技术学院", "城市/校区": "苏州·姑苏西园路279号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "农业、园林、食品、经贸", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通类（含中外合作）10合格；艺术类≥8合格", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "线下笔试总分300：文化语数英/日语+职测（分项未明）；普通类校测<180不录取", "形式与时长": "笔试，时长待核", "录取总分构成": "校测+加分（艺术类=省统考×80%+校测×20%+加分）", "特殊专业测试": "艺术类省统考", "备注": "江苏招生考试网转载", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.jszs.com/n/476751.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "农林食品", "证据等级": "中（简章转载）"}, {"院校": "苏州卫生职业技术学院", "城市/校区": "苏州（校区地址待核）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省首家卫生类示范、省双高建设单位", "强势专业方向": "临床、中医、口腔、护理、药学、影像、检验", "2026提前招生状态": "参加（官网2026简章，23专业）", "合格考要求（几门/折算）": "≥9合格；折算合格5/不合格2满分50", "校测模板类型": "B 语数英+职测", "校测科目与分值": "笔试满分300：语文（含职测）+数学+外语（分项未明）", "形式与时长": "笔试，时长待核", "录取总分构成": "合格折算+校测+加分，控制线总分≥120", "特殊专业测试": "医学类体检要求待核", "备注": "第三方称各100分120分钟，未核实不采", "学费区间": "简章未明/待核", "官网/简章链接": "https://zs.szhct.edu.cn/zsstatus/news/2026-02-12/651.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "苏州工业园区服务外包职业学院", "城市/校区": "苏州·独墅湖松涛街208号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省级示范、省双高建设单位", "强势专业方向": "软件、云计算、物联网、生物医药、电商", "2026提前招生状态": "参加（官网2026简章）", "合格考要求（几门/折算）": "≥9合格；折算10分/门满分100；综评50", "校测模板类型": "C 纯职测 + 艺术省统考", "校测科目与分值": "线下职测笔试（常识）满分300（分项未明），不收校测费", "形式与时长": "笔试，时长待核", "录取总分构成": "总分450=校测300+合格折算100+综评50（艺术另加统考）", "特殊专业测试": "艺术类统考", "备注": "", "学费区间": "文科4700/理科5300/艺术6800", "官网/简章链接": "https://www.siso.edu.cn/zswn/info/1045/3835.htm", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "苏州工业职业技术学院", "城市/校区": "苏州·吴中致能大道1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "国家示范、连续两期双高专业群", "强势专业方向": "智能制造、集成电路、工业母机", "2026提前招生状态": "参加（证据弱：第三方称2026投放30专业1500人）", "合格考要求（几门/折算）": "第三方称普通类9合格、艺术类4合格（待核）", "校测模板类型": "待核（简章未明）", "校测科目与分值": "第三方称笔试+职测，分值待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026简章原文未检索到，不以2025数据填充", "学费区间": "文科4700等（2026普通章程片段，区间待核）", "官网/简章链接": "简章未明/待核", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "装备制造与工科", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "苏州工艺美术职业技术学院", "城市/校区": "苏州·吴中致能大道189号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "国家骨干、省首批示范、省高水平、双高专业群", "强势专业方向": "艺术设计、工艺美术、服装", "2026提前招生状态": "参加（证据弱：大学志索引2026提前招生专业及计划）", "合格考要求（几门/折算）": "第三方称可放宽至6合格（待核）", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "美术统考、面试（2025年口径，2026待核）", "备注": "2026简章原文未检索到，不以2025数据填充", "学费区间": "艺术设计7800/纺织服装5300（2026中职简章，提前学费待核）", "官网/简章链接": "简章未明/待核", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "艺术传媒", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "苏州幼儿师范高等专科学校", "城市/校区": "苏州·相城华元路2号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "学前、早期、音乐教育、书画艺术", "2026提前招生状态": "参加（官网2026简章，五校联合命题）", "合格考要求（几门/折算）": "书画艺术/视觉传达/工艺美术品设计≥7合格，其余10合格；折算10分/门满分100", "校测模板类型": "B 语数英+职测", "校测科目与分值": "笔试语数外+职测总分300（分项未明）", "形式与时长": "笔试+加试，时长待核", "录取总分构成": "合格折算+笔试+加分（艺术加省统考）；加试不计总分", "特殊专业测试": "学前/早期/音乐教育加试语言、形体各100，均须≥60", "备注": "", "学费区间": "文科4700/艺术6800/医学6200", "官网/简章链接": "https://www.szys.net/upload/main/contentmanage/article/file/2026/02/25/202602251020070538.pdf", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "师范教育", "证据等级": "强（官网/简章）"}, {"院校": "苏州旅游职业学院", "城市/校区": "苏州·吴中国际教育园南区双清街", "办学性质": "公办", "层次": "专科（2025年成立）", "双高/示范等身份": "简章未明/待核", "强势专业方向": "旅游、酒店、烹饪、园林、会计、物流", "2026提前招生状态": "参加（2026简章转载，代码1291）", "合格考要求（几门/折算）": "普通类≥9合格；合格考不折算", "校测模板类型": "B 语数英+职测", "校测科目与分值": "文化语数英总分150（分项未明）+职测100合格性（≥60合格）", "形式与时长": "线下笔试，时长待核", "录取总分构成": "校测成绩（文化150）+加分；职测不合格不录取", "特殊专业测试": "无（简章未明）", "备注": "大学志转载", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_96/2026/jianzhang-2026.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "旅游酒店", "证据等级": "中（简章转载）"}, {"院校": "苏州经贸职业技术学院", "城市/校区": "苏州·学府路287号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省双高建设单位", "强势专业方向": "商贸、电商、会计金融、艺术设计", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "普通类10合格；艺术类8合格；合格考不折算计分", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "语100+数100+英80+职测20=300", "形式与时长": "笔试150分钟", "录取总分构成": "校测+加分（艺术加美术统考）", "特殊专业测试": "艺术类美术统考", "备注": "大学志转载", "学费区间": "文科4700/工科5300/艺术6800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_27/2026/jianzhang-2026.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "艺术传媒", "证据等级": "中（简章转载）"}, {"院校": "苏州职业技术大学", "城市/校区": "苏州·吴中致能大道106号石湖校区", "办学性质": "公办", "层次": "职业本科（专科专业提前招生）", "双高/示范等身份": "第二期双高建设单位", "强势专业方向": "综合类（原苏州市职业大学）", "2026提前招生状态": "参加（官网2026简章，代码1270）", "合格考要求（几门/折算）": "普通类10合格；艺术类≥6合格+美术统考成绩；折算15分/门满分150", "校测模板类型": "A 语数+职测", "校测科目与分值": "职测笔试满分200（人文社科含语英/日语、自然科学含数学）", "形式与时长": "笔试90分钟", "录取总分构成": "合格折算+职测+加分（艺术加省统考；现场工程师班加试100计入）", "特殊专业测试": "现场工程师班加试100", "备注": "官方简章", "学费区间": "4700-6800", "官网/简章链接": "https://zhaosheng.jssvc.edu.cn/2026/0224/c1211a190094/page.htm", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "综合类", "证据等级": "强（官网/简章）"}, {"院校": "昆山登云科技职业学院", "城市/校区": "苏州·昆山马鞍山西路1058号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "省示范性高职", "强势专业方向": "信息、机电、汽车、建筑、商管、艺术设计", "2026提前招生状态": "参加（证据弱：本地宝列2026提前招生简章标题）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "艺术省统考", "备注": "简章原文未检索到", "学费区间": "16000-20000（2025含高水平19800）", "官网/简章链接": "简章未明/待核", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "建筑城乡建设", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "硅湖职业技术学院", "城市/校区": "苏州·昆山", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "智能制造、健康养老、互联网、殡葬", "2026提前招生状态": "参加（证据弱：第三方称2026提前计划23专业1500余人）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "第三方企业博客，非简章原文", "学费区间": "简章未明/待核", "官网/简章链接": "https://www.cnblogs.com/bing114/p/20452450", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "医药卫生", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "苏州工业园区职业技术学院", "城市/校区": "苏州·工业园区", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "国家示范、省双高建设单位", "强势专业方向": "智能制造、人工智能、商科、建筑艺术", "2026提前招生状态": "参加（2026简章转载，含退役士兵）", "合格考要求（几门/折算）": "普通考生10门参加取得成绩（最低门数未明；退役士兵不作要求）；折算合格30/不合格15满分300", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "文化200（语数）+职测100=300", "形式与时长": "机考，时长待核", "录取总分构成": "总分600=文化200+职测100+合格折算300", "特殊专业测试": "艺术美术省统考（同分排序）", "备注": "大学志转载", "学费区间": "文史16000/理工18000/艺术20000", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_38/2026/jianzhang-2026.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "建筑城乡建设", "证据等级": "中（简章转载）"}, {"院校": "苏州托普信息职业技术学院", "城市/校区": "苏州·昆山巴城湖滨北路288号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "信息、AI、电商", "2026提前招生状态": "参加（证据弱：第三方2026单招宣传）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "2026简章原文未检索到", "学费区间": "人文16000/理工18000/艺术20000（2026普通章程）", "官网/简章链接": "简章未明/待核", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "信息技术", "证据等级": "弱（第三方线索，待回官网复核）"}, {"院校": "苏州高博职业学院", "城市/校区": "苏州·高新区科技城青山路5号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "软件、护理等", "2026提前招生状态": "参加（2026简章转载）", "合格考要求（几门/折算）": "10门取得成绩；护理≥2合格（其他最低门数未明）；折算合格10/不合格5满分100", "校测模板类型": "C 纯职测 + 含面试加试", "校测科目与分值": "笔试总分300（基本文化、语言表达、职测）；护理面试300", "形式与时长": "笔试+面试，时长待核", "录取总分构成": "非护理=合格折算+笔试+加分；护理=合格折算+笔试×0.6+面试×0.4+加分", "特殊专业测试": "护理面试", "备注": "江苏招生考试网转载；原苏州高博软件技术职业学院", "学费区间": "人文16000/理工18000/艺术18000/医药20000", "官网/简章链接": "https://www.jszs.com/n/476861.html", "城市": "苏州", "区域": "苏锡常", "强势方向分类": "医药卫生", "证据等级": "中（简章转载）"}, {"院校": "南通卫生健康职业学院", "城市/校区": "南通经开区振兴东路288号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "新建院校", "强势专业方向": "护理/医学检验等卫生健康", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "8门及以上合格", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "联合校测（待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "护理订单班单独代码", "备注": "江苏招生考试网转载简章", "学费区间": "医药卫生6200", "官网/简章链接": "https://www.jszs.com/n/476753.html", "城市": "南通", "区域": "苏中", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "南通师范高等专科学校", "城市/校区": "南通开发区/如皋校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "师范/学前/空乘邮轮等", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "各专业门数见简章表（待核）；合格考折算", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "南通联合测试：语100+数100+外语80+职测20=300（分项见联合测试口径）", "形式与时长": "笔试180分钟（联合测试）", "录取总分构成": "合格考折算+联合校测；部分加试/艺术统考", "特殊专业测试": "空乘/邮轮专业加试体检；艺术统考", "备注": "", "学费区间": "普通4700/工科5300/体育4700-4800/艺术6800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_82/2026/jianzhang-2026.html", "城市": "南通", "区域": "苏中", "强势方向分类": "师范教育", "证据等级": "强（官网/简章）"}, {"院校": "南通科技职业学院", "城市/校区": "南通青年中路136号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "科技/农业/信息等（待核）", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通9门及以上；艺术美术7门及以上", "校测模板类型": "B 语数英+职测", "校测科目与分值": "南通联合测试：语100+数100+外语80+职测20=300", "形式与时长": "笔试180分钟（联合测试）", "录取总分构成": "合格考+联合校测（待核）", "特殊专业测试": "空中乘务报考要求", "备注": "", "学费区间": "待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_26/2026/jianzhang-2026.html", "城市": "南通", "区域": "苏中", "强势方向分类": "农林食品", "证据等级": "强（官网/简章）"}, {"院校": "南通职业大学", "城市/校区": "南通崇川青年路/钟秀/海门校区", "办学性质": "公办", "层次": "专科（职业大学专科招生）", "双高/示范等身份": "首批国家双高计划高水平专业群", "强势专业方向": "综合/智能制造等（待核细分）", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通类10门合格；艺术美术8门及以上", "校测模板类型": "A 语数+职测", "校测科目与分值": "语100+数100+外80+职测20=300", "形式与时长": "笔试；第一轮3月22日上午（时长待核）", "录取总分构成": "合格考折算+联合校测（细则待核）", "特殊专业测试": "现场工程师班加试", "备注": "官网简章检索摘要核实", "学费区间": "文科4700/工科5300/艺术6800元/年", "官网/简章链接": "https://zsw.ntvu.edu.cn/2026_02/12_19/content-34602.html", "城市": "南通", "区域": "苏中", "强势方向分类": "综合类", "证据等级": "强（官网/简章）"}, {"院校": "江苏商贸职业学院", "城市/校区": "南通江通路48号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "商贸/财金/供应链/人工智能/数字创意", "2026提前招生状态": "2026参加（提前招生计划公布）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "空中乘务身高/色觉要求（计划表）", "备注": "计划表转载官网", "学费区间": "普通4700/艺术6800等（计划表）", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_81/2026/jihua-2026-1.html", "城市": "南通", "区域": "苏中", "强势方向分类": "经贸管理", "证据等级": "中（计划/公告列名）"}, {"院校": "江苏工程职业技术学院", "城市/校区": "南通崇川/海门校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "国家示范性、双高计划高水平专业群", "强势专业方向": "纺织服装/智能制造/建筑交通/新能源航空/信息/数字创意", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通9门及以上；艺术6门及以上且美术统考≥120；合格1门10分满分100", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "语100+数100+外80+职测20=300", "形式与时长": "笔试客观题3小时（9:00-12:00）", "录取总分构成": "合格考100+校测300+政策加分；艺术加美术统考", "特殊专业测试": "艺术类美术统考", "备注": "大学志转载院校官网简章", "学费区间": "文科4700/工科5300/医卫6200/艺术6800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_6/2026/jianzhang-2026.html", "城市": "南通", "区域": "苏中", "强势方向分类": "交通航运航空", "证据等级": "强（官网/简章）"}, {"院校": "江苏航运职业技术学院", "城市/校区": "南通经开区通盛大道185号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "中国特色高水平高职学校和专业群（双高一二期）、国家优质/骨干", "强势专业方向": "航海/轮机/船舶/港口航运/交通", "2026提前招生状态": "2026参加（退役士兵试点名单含本校；普通类简章待核）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "航海类无色盲色弱（统招章程）", "备注": "仅以省厅退役名单+2026招生章程佐证参加，普通校测待核", "学费区间": "文科4700起（提前简章待核）", "官网/简章链接": "https://jyt.jiangsu.gov.cn/module/download/downfile.jsp?classid=0&filename=8f721b1ca6984234802cd275499f6239.docx", "城市": "南通", "区域": "苏中", "强势方向分类": "交通航运航空", "证据等级": "中（计划/公告列名）"}, {"院校": "扬州工业职业技术学院", "城市/校区": "扬州华扬西路199号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "中国特色高水平高职学校和专业群（双高）", "强势专业方向": "化工/建筑消防/电气/人工智能/新能源汽车", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通10门合格；艺术/体育不合格不超过4门（即6门及以上）；折算5分/门满分50（艺术体育）", "校测模板类型": "A 语数+职测 + 体育加试", "校测科目与分值": "语文+数学+思想政治+职测=200", "形式与时长": "笔试2小时（9:30-11:30）", "录取总分构成": "普通=笔试200+加分；艺术=合格考50+笔试+统考；体育加权", "特殊专业测试": "体育保健与康复体育加试200", "备注": "校测公告官网PDF亦核实", "学费区间": "待核", "官网/简章链接": "https://www.jszs.com/n/476794.html", "城市": "扬州", "区域": "苏中", "强势方向分类": "建筑城乡建设", "证据等级": "强（官网/简章）"}, {"院校": "扬州职业技术大学", "城市/校区": "扬州瘦西湖/高邮湖校区", "办学性质": "公办", "层次": "本科层次职业院校（专科提前招生）", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "机械/电气/医学护理/环境工程等", "2026提前招生状态": "2026参加（原扬州市职业大学升格更名）", "合格考要求（几门/折算）": "普通10合格；兼报艺术7合格；体育无要求；合格20/门满分200", "校测模板类型": "B 语数英+职测 + 体育加试", "校测科目与分值": "语文+数学+外语（英/日）职业适应性测试（分值待核）", "形式与时长": "笔试3月21日（时长待核）", "录取总分构成": "合格考+职测+加分；体育权重20/20/60", "特殊专业测试": "体育运营与管理体育加试200分", "备注": "转载简章；计划1800第三方报道", "学费区间": "待核", "官网/简章链接": "https://www.xinshinet.com/ykzx/gzzs/13992.html", "城市": "扬州", "区域": "苏中", "强势方向分类": "医药卫生", "证据等级": "中（计划/公告列名）"}, {"院校": "江苏旅游职业学院", "城市/校区": "扬州毓秀路88号九龙湖校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "旅游/烹饪/酒店/艺术设计", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "专业类别门数见表（待核）", "校测模板类型": "C 纯职测", "校测科目与分值": "文化素质+职业适应性=200", "形式与时长": "笔试3月22日上午（时长待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "", "学费区间": "文科4700/工科5300/艺术6800/体育4800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_89/2026/jianzhang-2026.html", "城市": "扬州", "区域": "苏中", "强势方向分类": "艺术传媒", "证据等级": "强（官网/简章）"}, {"院校": "扬州中瑞酒店职业学院", "城市/校区": "扬州站南路500号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "酒店管理/烹饪/乘务", "2026提前招生状态": "2026参加（官网2026校测成绩复核表）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "综合测试（分值待核）", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "官网2026校测复核表；综合测试", "学费区间": "文史16000/理工18000/酒店烹饪及医艺20000（2026统招章程）", "官网/简章链接": "https://www.yhvc.edu.cn/static/upload/file/20260420/1776677938207279.docx", "城市": "扬州", "区域": "苏中", "强势方向分类": "旅游酒店", "证据等级": "强（官网/简章）"}, {"院校": "江海职业技术学院", "城市/校区": "扬州扬子江南路5号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "智能制造/空乘/财经/艺术", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门有成绩无合格门数要求；合格20不合格0满分200", "校测模板类型": "C 纯职测 + 含面试加试/艺术省统考", "校测科目与分值": "职测笔试100；空乘面试合格/不合格", "形式与时长": "简章未明/待核", "录取总分构成": "合格考折算+校测+政策加分；艺术另加省统考", "特殊专业测试": "艺术类校测", "备注": "空乘身高建议见简章", "学费区间": "人文15000/理工17000/艺术18000", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_57/2026/jianzhang-2026.html", "城市": "扬州", "区域": "苏中", "强势方向分类": "艺术传媒", "证据等级": "强（官网/简章）"}, {"院校": "江苏农牧科技职业学院", "城市/校区": "泰州凤凰东路8号/迎宾路校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "中国特色高水平高职学校建设单位", "强势专业方向": "畜牧兽医/动物医学/宠物/水产/食品药品", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门均合格；简章未设合格考折算分", "校测模板类型": "A 语数+职测", "校测科目与分值": "语文100+数学100=200（含职测）", "形式与时长": "笔试2.5小时（9:00-11:30）", "录取总分构成": "校测200+政策加分划线", "特殊专业测试": "无（简章未明）", "备注": "计划2484人", "学费区间": "涉农2200/文科4700/工科5300/动物医学宠物医疗6200", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_35/2026/jianzhang-2026.html", "城市": "泰州", "区域": "苏中", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "泰州职业技术学院", "城市/校区": "泰州医药高新区天星路8号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校、省级示范", "强势专业方向": "医药/智能制造/人工智能大数据/制药化工/艺术", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通7门及以上；艺术5门及以上+省统考；合格1门10分", "校测模板类型": "B 语数英+职测 + 艺术省统考", "校测科目与分值": "语文+数学+外语含职测=300", "形式与时长": "笔试2小时（9:00-11:00）3月28日", "录取总分构成": "合格考折算+校测300；总分≥160参与录取", "特殊专业测试": "艺术省统考；护理等色觉要求", "备注": "官网简章", "学费区间": "待核", "官网/简章链接": "https://zs.tzpc.edu.cn/2026/0210/c535a34798/page.htm", "城市": "泰州", "区域": "苏中", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "江苏农林职业技术学院", "城市/校区": "镇江句容文昌东路19号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "中国特色高水平高职学校、江苏卓越", "强势专业方向": "涉农/园林/现代农业", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通8门及以上；定制新农干10门+户籍；合格10分/门满分100", "校测模板类型": "A 语数+职测 + 含面试加试", "校测科目与分值": "语文含职测120+数学含职测120=240", "形式与时长": "笔试3月21日（时长待核）", "录取总分构成": "普通=校测240+合格考100+加分；新农干=校测+面试100", "特殊专业测试": "定制新农干面试100", "备注": "", "学费区间": "涉农2200/文科4700/工科5300/医学6200/艺术6800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_49/2026/jianzhang-2026.html", "城市": "镇江", "区域": "苏中", "强势方向分类": "农林食品", "证据等级": "强（官网/简章）"}, {"院校": "江苏航空职业技术学院", "城市/校区": "镇江（校区待核）", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "航空/飞机维修/空乘等", "2026提前招生状态": "2026参加（提前招生专业及计划公布）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "B 语数英+职测", "校测科目与分值": "时政20%+数学20%+英语30%+职测30%，满分300（无语文）", "形式与时长": "笔试（时长简章未明/待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "仅索引线索，简章全文待核", "学费区间": "待核", "官网/简章链接": "https://www.chinaschool.com.cn/news-seven.html", "城市": "镇江", "区域": "苏中", "强势方向分类": "交通航运航空", "证据等级": "中（计划/公告列名）"}, {"院校": "镇江市高等专科学校", "城市/校区": "镇江高校园区/丹阳校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "综合/师范/卫生/旅游酒店", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "部分专业3门及以上；其他普通8门及以上；艺术3门；体育不作要求；合格10分/门满分100", "校测模板类型": "A 语数+职测 + 艺术省统考/体育加试", "校测科目与分值": "语文含职测120+数学含职测120=240", "形式与时长": "笔试3月21日上午（时长待核）", "录取总分构成": "普通=校测240+赋分100；艺术加美术统考；体育加技能340", "特殊专业测试": "体育技能340（身体素质240+技能认定100）；美术统考", "备注": "", "学费区间": "文经4700/工科5300/体育4800/医学6200/艺术6800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_9/2026/jianzhang-2026.html", "城市": "镇江", "区域": "苏中", "强势方向分类": "师范教育", "证据等级": "强（官网/简章）"}, {"院校": "金山职业技术学院", "城市/校区": "镇江扬中金山路1号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "综合（待核）", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门参加并取得成绩（门数待核）", "校测模板类型": "C 纯职测 + 艺术省统考", "校测科目与分值": "职业适应性测试200", "形式与时长": "笔试3月28日（时长待核）", "录取总分构成": "合格考+职测+政策加分；艺术另加美术省统考", "特殊专业测试": "艺术省统考", "备注": "链接路径含2025但页面为2026简章（发布2026-02-25），需复核", "学费区间": "文科14800/理工艺术16800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_62/2025/jianzhang-2025.html", "城市": "镇江", "区域": "苏中", "强势方向分类": "综合类", "证据等级": "强（官网/简章）"}, {"院校": "宿迁幼儿师范高等专科学校", "城市/校区": "宿迁湖滨新区学成路1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "学前/师范", "2026提前招生状态": "2026参加（师范五校联合校测公告列名）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "B 语数英+职测", "校测科目与分值": "语数外+职测300（联合公告）", "形式与时长": "笔试+加试（本校安排待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "师范语言形体等加试（联合型）", "备注": "以盐城幼专官网联合公告佐证；本校2026简章待核，勿用2025数据", "学费区间": "待核", "官网/简章链接": "https://zsjyc.yyz.edu.cn:443/2026/0315/c1463a26585/page.htm", "城市": "宿迁", "区域": "苏北", "强势方向分类": "师范教育", "证据等级": "中（计划/公告列名）"}, {"院校": "宿迁泽达职业技术学院", "城市/校区": "宿迁湖滨新区", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "建筑装饰/婴幼儿托育/酒店等（计划表）", "2026提前招生状态": "2026参加（提前招生计划表）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "C 纯职测 + 含面试加试", "校测科目与分值": "综合素质面试100", "形式与时长": "简章未明/待核", "录取总分构成": "合格考折算+校测+加分", "特殊专业测试": "简章未明/待核", "备注": "部分专业9800", "学费区间": "9800-17800", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_77/2026/jihua-2026.html", "城市": "宿迁", "区域": "苏北", "强势方向分类": "师范教育", "证据等级": "中（计划/公告列名）"}, {"院校": "宿迁职业技术学院", "城市/校区": "宿迁湖滨新城合欢路8号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "计算机软件/人工智能", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门参加并取得成绩（门数待核）", "校测模板类型": "C 纯职测 + 含面试加试", "校测科目与分值": "面试100（职业适应+文化素养）", "形式与时长": "校测3月21-22日9:00-17:30分批", "录取总分构成": "简章未明/待核", "特殊专业测试": "无", "备注": "校测必测", "学费区间": "文科16000/理工18000/艺术20000", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_55/2026/jianzhang-2026.html", "城市": "宿迁", "区域": "苏北", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "徐州工业职业技术学院", "城市/校区": "徐州鼓楼襄王路1号九里校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "高分子/橡胶/电子信息材料/化工", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门合格方可报考", "校测模板类型": "C 纯职测", "校测科目与分值": "简章未明/待核", "形式与时长": "笔试2.5小时（14:00-16:30）3月21日", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "", "学费区间": "文科4700/工科5300（计划表）", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_53/2026/jianzhang-2026.html", "城市": "徐州", "区域": "苏北", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "徐州幼儿师范高等专科学校", "城市/校区": "徐州经开区桃园路6号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "学前/幼儿师范", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "门数见表待核", "校测模板类型": "B 语数英+职测 + 艺术省统考/体育加试", "校测科目与分值": "语数外+职测300（联合公告）", "形式与时长": "笔试3月21日+加试", "录取总分构成": "合格考+笔试+加试规则待核本校简章", "特殊专业测试": "师范加试；体育/艺术/中外加试（联合型）", "备注": "", "学费区间": "待核", "官网/简章链接": "https://www.jszs.com/n/476807.html", "城市": "徐州", "区域": "苏北", "强势方向分类": "师范教育", "证据等级": "强（官网/简章）"}, {"院校": "徐州生物工程职业技术学院", "城市/校区": "徐州泉山西三环路297号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "现代农业/生物医药/康复/动物医学", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "9门及以上；护理口腔康复中医康复药学动物医学宠物医疗10门", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "校测3月22日上午", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "", "学费区间": "文科4700/工科5300/医卫6200/农林2200", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_80/2026/jianzhang-2026.html", "城市": "徐州", "区域": "苏北", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "江苏安全技术职业学院", "城市/校区": "徐州云龙/贾汪校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省高水平专业群3个（简章）", "强势专业方向": "安全/应急消防/机电/信息安全", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通及数字媒体艺术9门及以上；室内艺术6门及以上+美术统考", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "语文+数学+职测=300（分科待核）", "形式与时长": "笔试2小时（10:00-12:00）贾汪校区", "录取总分构成": "简章未明/待核", "特殊专业测试": "室内艺术美术统考", "备注": "学校公众号简章", "学费区间": "文科4700/理工5300/艺术6800", "官网/简章链接": "https://mp.weixin.qq.com/s?__biz=MzUzODQ4NjU3Mg==&mid=2247491049&idx=1&sn=fd34acdeaf594a69cf028d30519592fa&chksm=fb2ff44a8110f9afc4116ba4b016703ef2218cca5a4a383799914b5973363e7f9e425605610f&mpshare=1&scene=23&srcid=0807WaedNOsbOa8CHXMrmSXY&sharer_shareinfo=f791905b2a84f8761de6dc136f688773&sharer_shareinfo_first=f791905b2a84f8761de6dc136f688773", "城市": "徐州", "区域": "苏北", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "江苏建筑职业技术大学", "城市/校区": "徐州泉山/沛县湖西校区", "办学性质": "公办", "层次": "本科层次职业院校（高职专科提前招生）", "双高/示范等身份": "国家示范、国家优质、双高计划高水平专业群、江苏卓越", "强势专业方向": "建筑工程/建筑设计/古建筑", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门有成绩；合格10/门（摘录）", "校测模板类型": "A 语数+职测 + 艺术省统考", "校测科目与分值": "语80+数80+职测40=200", "形式与时长": "合卷机考90分钟", "录取总分构成": "校测200+合格考100；美术加统考；校测≥100", "特殊专业测试": "美术统考；中外合作", "备注": "官网简章", "学费区间": "工科5300/中外暂定15000等", "官网/简章链接": "https://www.jsviat.edu.cn/2026/0228/c4207a151980/page.htm", "城市": "徐州", "区域": "苏北", "强势方向分类": "建筑城乡建设", "证据等级": "强（官网/简章）"}, {"院校": "九州职业技术学院", "城市/校区": "徐州铜山嵩山路1号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "综合（待核）", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "C 纯职测", "校测科目与分值": "职业适应性100", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "", "学费区间": "14800-17800", "官网/简章链接": "https://www.jszs.com/n/476808.html", "城市": "徐州", "区域": "苏北", "强势方向分类": "装备制造与工科", "证据等级": "强（官网/简章）"}, {"院校": "江苏护理职业学院", "城市/校区": "淮安科技路/黄河路校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "护理/助产/康复/药学等", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "8门及以上合格", "校测模板类型": "B 语数英+职测", "校测科目与分值": "语含职测100+数100+外100=300", "形式与时长": "笔试2.5小时3月28日", "录取总分构成": "简章未明/待核", "特殊专业测试": "中外合作护理英语要求", "备注": "官网简章", "学费区间": "医药卫生6200/中外护理19800", "官网/简章链接": "https://zs.jscn.edu.cn/info/1091/1770.htm", "城市": "淮安", "区域": "苏北", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "江苏电子信息职业学院", "城市/校区": "淮安枚乘东路3号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "电子信息/集成电路/智能制造/工业互联", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "8门及以上合格", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "现场工程师班面试（校测60+面试60收费）", "备注": "", "学费区间": "待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_34/2026/jianzhang-2026.html", "城市": "淮安", "区域": "苏北", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "江苏财经职业技术学院", "城市/校区": "淮安枚乘东路8号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "省级示范、江苏省中国特色高水平高职学校", "强势专业方向": "大数据会计/财经/商务", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "8门及以上；合格考折算满分300（语数外合格各70等分层赋分）", "校测模板类型": "B 语数英+职测 + 含面试加试", "校测科目与分值": "语60+数60+外60+职测20=200", "形式与时长": "笔试3月21日（时长待核）", "录取总分构成": "合格考折算300+校测200+加分=500", "特殊专业测试": "高速铁路客运服务需面试（计划表）", "备注": "", "学费区间": "4700-5300（计划表）", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_65/2026/jianzhang-2026-1.html", "城市": "淮安", "区域": "苏北", "强势方向分类": "经贸管理", "证据等级": "强（官网/简章）"}, {"院校": "江苏食品药品职业技术学院", "城市/校区": "淮安枚乘路4号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "双高计划高水平专业群、国家优质/示范骨干", "强势专业方向": "食品/药品/医药", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "9门及以上；合格10分/门满分100", "校测模板类型": "B 语数英+职测", "校测科目与分值": "语文+数学+英语+综合素养=200（分科待核）", "形式与时长": "笔试3月28日（时长待核）", "录取总分构成": "合格考100+校测200=300", "特殊专业测试": "无（简章未明）", "备注": "官网简章", "学费区间": "普通4700/工科5300/医药6200/体育4800/艺术6800/中外15000", "官网/简章链接": "https://zs.jsfpc.edu.cn/2026/0212/c837a84558/page.htm", "城市": "淮安", "区域": "苏北", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "炎黄职业技术学院", "城市/校区": "淮安涟水", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "烹饪/机电/计算机/工程造价", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "10门有成绩无合格门数要求；合格10不合格5满分100", "校测模板类型": "A 语数+职测", "校测科目与分值": "语文100+数学100+职业素养100=300", "形式与时长": "校测3月22日", "录取总分构成": "合格考100+校测300=400", "特殊专业测试": "简章未明/待核", "备注": "简章日期轮次与省厅不一致处以省厅为准", "学费区间": "16000-20000", "官网/简章链接": "https://www.jszs.com/n/476795.html", "城市": "淮安", "区域": "苏北", "强势方向分类": "装备制造与工科", "证据等级": "强（官网/简章）"}, {"院校": "江苏医药职业学院", "城市/校区": "盐城解放南路283号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校、省级示范", "强势专业方向": "临床/口腔/护理/药学/中药/影像/康复", "2026提前招生状态": "2026参加（2026提前招生专业合集）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "中外合作中医学药学康复", "备注": "页面标题年份错位但内容为2026专业合集；简章校测待核", "学费区间": "医药类6200（统招）", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_24/2024/jianzhang-2024.html", "城市": "盐城", "区域": "苏北", "强势方向分类": "医药卫生", "证据等级": "中（计划/公告列名）"}, {"院校": "盐城农业科技职业学院", "城市/校区": "盐城青年东路学府路1号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "现代农林/动物科技/智慧农业/食品", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "7门合格方可报考", "校测模板类型": "C 纯职测", "校测科目与分值": "校测300（文化270+职测30，摘要待核）", "形式与时长": "笔试3月22日（时长待核）", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "", "学费区间": "待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_92/2026/jianzhang-2026.html", "城市": "盐城", "区域": "苏北", "强势方向分类": "农林食品", "证据等级": "强（官网/简章）"}, {"院校": "盐城工业职业技术学院", "城市/校区": "盐城解放南路285号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "江苏省中国特色高水平高职学校建设单位", "强势专业方向": "纺织/智能制造/信息等（待核）", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通10门合格；艺术体育6门合格；普通不计合格考折算", "校测模板类型": "A 语数+职测 + 艺术省统考/体育加试", "校测科目与分值": "语120+数120+职测60=300", "形式与时长": "线下笔试2.5小时（9:30-12:00）", "录取总分构成": "普通=校测300+加分；艺术加统考；体育加加试300", "特殊专业测试": "体育加试300；艺术统考", "备注": "", "学费区间": "简章图片表待核", "官网/简章链接": "https://www.jszs.com/n/476811.html", "城市": "盐城", "区域": "苏北", "强势方向分类": "信息技术", "证据等级": "强（官网/简章）"}, {"院校": "盐城幼儿师范高等专科学校", "城市/校区": "盐城学海路/海洋路校区", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "学前/师范/体育/艺术", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "门数见表待核；合格10分/门满分100", "校测模板类型": "B 语数英+职测 + 体育加试", "校测科目与分值": "语数外+职测合卷300", "形式与时长": "笔试3小时（9:00-12:00）+下午加试", "录取总分构成": "合格考100+笔试300+加分；艺术加统考；体育加试×2", "特殊专业测试": "师范语言形体加试合格制；体育加试；中外英语加试", "备注": "官网简章+校测公告", "学费区间": "文科4700/工科5300/体育4800/艺术6800/医药6200/中外19800", "官网/简章链接": "https://zsjyc.yyz.edu.cn:443/2026/0214/c1466a26545/page.htm", "城市": "盐城", "区域": "苏北", "强势方向分类": "师范教育", "证据等级": "强（官网/简章）"}, {"院校": "明达职业技术学院", "城市/校区": "盐城射阳海通镇通海路3号", "办学性质": "民办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "机电/电气/无人机/数字媒体", "2026提前招生状态": "2026参加（官网简章2026-02-24及两轮校测通知）", "合格考要求（几门/折算）": "简章未明/待核", "校测模板类型": "待核（简章未明）", "校测科目与分值": "简章未明/待核", "形式与时长": "简章未明/待核", "录取总分构成": "简章未明/待核", "特殊专业测试": "简章未明/待核", "备注": "官网招生考试信息列表", "学费区间": "待核", "官网/简章链接": "https://www.mdut.cn/xxgs/zsksxx/A161502index_1.htm", "城市": "盐城", "区域": "苏北", "强势方向分类": "装备制造与工科", "证据等级": "强（官网/简章）"}, {"院校": "江苏财会职业学院", "城市/校区": "连云港海州春晖路8号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "会计/金融/财税/商科/信息", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "8门以上合格（原文表述）", "校测模板类型": "A 语数+职测", "校测科目与分值": "语文+数学+职测综合卷=400（分科待核）", "形式与时长": "笔试150分钟3月29日下午", "录取总分构成": "校测400合格线230（总分构成待核）", "特殊专业测试": "简章未明/待核", "备注": "", "学费区间": "待核", "官网/简章链接": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_85/2026/jianzhang-2026.html", "城市": "连云港", "区域": "苏北", "强势方向分类": "经贸管理", "证据等级": "强（官网/简章）"}, {"院校": "连云港职业技术学院", "城市/校区": "连云港晨光路2号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "简章未明/待核", "强势专业方向": "化工新材料/医药/机电/数字商务", "2026提前招生状态": "2026参加", "合格考要求（几门/折算）": "普通及现场工程师10门合格；艺术10门+统考合格；不计合格考折算", "校测模板类型": "A 语数+职测 + 含面试加试/艺术省统考", "校测科目与分值": "语100+数100+职测100=300；艺术仅职测100", "形式与时长": "笔试120分钟；艺术60分钟", "录取总分构成": "普通=笔试300；现场工程师=笔试60%+面试40%；艺术=统考+职测100", "特殊专业测试": "现场工程师面试300；艺术统考", "备注": "", "学费区间": "待核", "官网/简章链接": "https://www.jszs.com/n/476789.html", "城市": "连云港", "区域": "苏北", "强势方向分类": "医药卫生", "证据等级": "强（官网/简章）"}, {"院校": "铁门关职业技术学院", "城市/校区": "新疆铁门关将军西路", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "兵团高水平专业群1个", "强势专业方向": "电气/化工/新能源汽车/人工智能", "2026提前招生状态": "参加", "合格考要求（几门/折算）": "须有学业水平成绩；门数折算未明", "校测科目与分值": "满分600（分项未明）", "形式与时长": "线下闭卷；时长地点考试方案另发", "录取总分构成": "文化素质+职业适应性", "特殊专业测试": "无", "备注": "江苏计划30人6专业", "学费区间": "3300", "官网/简章链接": "https://www.jszs.com/n/476802.html", "城市": "新疆", "区域": "省外", "强势方向分类": "综合类", "校测模板类型": "C 纯职测", "证据等级": "中（跨省/章程线索，待平台复核）"}, {"院校": "长沙民政职业技术学院", "城市/校区": "湖南长沙雨花区香樟路421号", "办学性质": "公办", "层次": "专科", "双高/示范等身份": "首批国家示范；第一二期双高", "强势专业方向": "民政社工/殡仪/医学/软件", "2026提前招生状态": "参加江苏跨省单招（教育部批准16省含江苏）", "合格考要求（几门/折算）": "待核（江苏章程未检索到）", "校测科目与分值": "待核", "形式与时长": "待核", "录取总分构成": "待核", "特殊专业测试": "艺术体育特长待核", "备注": "公告转载；勿用湖南单招规则套江苏", "学费区间": "3500起（专业表待核）", "官网/简章链接": "https://m.hbzjgk.com/news/10428.html", "城市": "长沙", "区域": "省外", "强势方向分类": "信息技术", "校测模板类型": "待核（简章未明）", "证据等级": "中（跨省/章程线索，待平台复核）"}], "excluded": [["应天职业技术学院", "南京", "停招排除", "2024年秋起停止招生，不纳入2026提前招生", "省教育厅评估规划/学校质量报告（见来源清单）"], ["钟山职业技术学院", "南京", "待核未入主表", "民办在册，未检索到2026提前招生简章", "待2027简章/考生平台复核"], ["金肯职业技术学院", "南京", "待核未入主表", "民办在册，未检索到2026提前招生简章", "待复核"], ["江南影视艺术职业学院", "无锡", "待核未入主表", "民办在册，未检索到2026提前招生简章", "待复核"], ["太湖创意职业技术学院", "无锡", "待核未入主表", "民办在册，未检索到2026提前招生简章", "待复核"], ["建东职业技术学院", "常州", "待核未入主表", "民办在册，未检索到2026提前招生简章", "待复核"], ["南京工业职业技术大学", "南京", "未核实参加", "职业本科，第三方称已不招专科，未检索到2026提前简章", "待复核"], ["无锡职业技术大学", "无锡", "未核实参加", "职业本科仍招专科说法，未检索到2026提前简章", "待复核"], ["塔里木职业技术学院", "新疆", "待核未入主表", "面向江苏招生线索，2026江苏提前章程未检索到", "待考生平台复核"], ["江苏司法警官职业学院", "镇江", "排除", "2026章程走高考专科批，未见提前招生", "待复核"], ["江苏联合职业技术学院", "南京", "排除", "管理机构性质，非独立提前招生院校口径", "省教育厅说明"], ["常州铁道职业技术学院（筹）", "常州", "待核未入主表", "未检索到2026提前简章", "待复核"], ["连云港师范高等专科学校", "连云港", "转设排除", "已转设本科连云港师范学院", "省教育厅2026高校名单"], ["扬州环境资源职业技术学院", "扬州", "并入排除", "实质并入扬州职业技术大学，无2026独立简章/计划", "待复核"]]};
+var EXAM = [{"n": "南京交通职业技术学院", "tpl": "B 语数英+职测 + 体育加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jszs.com/uploads/file/202603/17/1773712908101651.docx", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南京信息职业技术学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.xltsb.com/linianzhenti/3274.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "南京城市职业学院", "tpl": "C 纯职测 + 艺术省统考", "s": "有公开真题/样题", "t": "官方样题", "y": "2024", "title": "2024年提前招生校测样题", "url": "https://zjc.ncc.edu.cn/_upload/article/files/04/b5/90f9d0d14f8ca1744e1a8e268e79/e37ac8c0-fa1b-42d3-8383-17499b2778de.pdf", "struct": "90分钟机考150分：文化基础50题50分、通识50题50分、综合案例分析1题50分", "src": "学校招生网官方PDF", "extra": []}, {"n": "南京旅游职业学院", "tpl": "C 纯职测 + 含面试加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_74/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南京机电职业技术学院", "tpl": "待核（简章未明）", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南京科技职业学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_41/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南京铁道职业技术学院", "tpl": "B 语数英+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.xltsb.com/linianzhenti/5046.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏卫生健康职业学院", "tpl": "B 语数英+职测 + 含面试加试", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.xltsb.com/linianzhenti/3272.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏城市职业学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_70/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江苏海事职业技术学院", "tpl": "C 纯职测 + 含面试加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.gx211.cn/ueditor/php/upload/video/20260224/1771898231723321.pdf", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江苏经贸职业技术学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.gx211.cn/ueditor/php/upload/video/20260213/1770963714852674.pdf", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南京视觉艺术职业学院", "tpl": "C 纯职测 + 含面试加试/艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_69/zhangcheng/zhangcheng-2021.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "正德职业技术学院", "tpl": "A 语数+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_42/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "常州信息职业技术大学（2026提前招生时为常州信息职业技术学院）", "tpl": "B 语数英+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://c.m.163.com/news/a/KNND3MO305568W0A.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "常州工业职业技术学院", "tpl": "待核（简章未明）", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.sohu.com/a/1103813173_123033266", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "常州工程职业技术学院", "tpl": "A 语数+职测 + 体育加试", "s": "有公开真题/样题", "t": "官方样卷", "y": "2026", "title": "2026年高职提前招生考试试卷（职业适应性测试）样卷", "url": "https://zsjy.czie.edu.cn/attachment/sites/item/2026_02/11_21/c4b5acd643045321.pdf", "struct": "120分钟：单选20题×3分=60分，问答1题40分（材料阅读联系实际，不少于400字）", "src": "学校招生网官方PDF；另有2023样卷", "extra": []}, {"n": "常州幼儿师范高等专科学校", "tpl": "A 语数+职测（含语+职变体） + 含面试加试/艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_90/2025/zhangcheng-2025.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "常州机电职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://sjds.net/article/18314.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "常州纺织服装职业技术学院", "tpl": "待核（简章未明）", "s": "有公开真题/样题", "t": "官方样题", "y": "2026", "title": "2026年提前招生校测职业综合素养/数学/语文样题", "url": "https://zs.cztgi.edu.cn/_upload/article/files/d2/fe/d085f7734e57b256e73e2a2f9ce8/6f1ea4bc-aa01-4a40-b2ae-d2fc0ab2f06b.pdf", "struct": "分科样题带答案：职业综合素养单选+多选，数学单选+多选，语文基础/现代文/文言文", "src": "学校域名官方PDF；语文样题 https://zs.cztgi.edu.cn/_upload/article/files/d2/fe/d085f7734e57b256e73e2a2f9ce8/c092bc70-d439-478a-be2f-fa020b03ce31.pdf", "extra": ["https://zs.cztgi.edu.cn/_upload/article/files/d2/fe/d085f7734e57b256e73e2a2f9ce8/c092bc70-d439-478a-be2f-fa020b03ce31.pdf"]}, {"n": "江苏城乡建设职业学院", "tpl": "A 语数+职测", "s": "有公开真题/样题", "t": "公开真题（官方发布试卷）", "y": "2025", "title": "2025年高职提前招生校测试卷（B卷）", "url": "https://zsw.jscc.edu.cn/attachment/sites/item/2026_03/01_11/9fad3623832383b7.pdf", "struct": "120分钟全单选300分：语文40题120分、数学40题120分、职测20题60分", "src": "学校招生网官方PDF，事后公开往年卷", "extra": []}, {"n": "无锡商业职业技术学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jszs.com/n/476827.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "无锡城市职业技术学院", "tpl": "A 语数+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_60/2026/zhangcheng-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "无锡工艺职业技术学院", "tpl": "A 语数+职测 + 含面试加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jszs.com/n/476826.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "无锡师范高等专科学校", "tpl": "B 语数英+职测", "s": "有大纲示例（非真题）", "t": "联合校测大纲示例", "y": "2026", "title": "五校联合校测公告（盐城幼儿师范发布）", "url": "https://zsjyc.yyz.edu.cn:443/2026/0315/c1463a26585/page.htm", "struct": "笔试语数外+职测300分；公告附件含语言测试材料", "src": "成员校官网公告；非笔试样题", "extra": []}, {"n": "无锡科技职业学院", "tpl": "B 语数英+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zsb.wxstc.cn/info/1070/2065.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江苏信息职业技术学院", "tpl": "B 语数英+职测 + 含面试加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zsxx.jsit.edu.cn/info/1036/1717.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江阴职业技术学院", "tpl": "A 语数+职测 + 含面试加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zsb.jypc.edu.cn/info/1047/5113.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "无锡南洋职业技术学院", "tpl": "C 纯职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.renrendoc.com/paper/493272073.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州百年职业学院", "tpl": "C 纯职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/207153030001010050.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "沙洲职业工学院", "tpl": "A 语数+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_12/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "苏州信息职业技术学院", "tpl": "B 语数英+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/565302011122012120.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州健雄职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/548077037035007035.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州农业职业技术学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/287101044042010052.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州卫生职业技术学院", "tpl": "B 语数英+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zs.szhct.edu.cn/zsstatus/news/2026-02-12/651.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "苏州工业园区服务外包职业学院", "tpl": "C 纯职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/157106022042010042.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州工业职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/225020214333012104.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州工艺美术职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/245144300110012122.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州幼儿师范高等专科学校", "tpl": "B 语数英+职测", "s": "有大纲示例（非真题）", "t": "联合校测大纲示例", "y": "2026", "title": "2026年高职提前招生简章（五校联合命题）", "url": "https://www.szys.net/upload/main/contentmanage/article/file/2026/02/25/202602251020070538.pdf", "struct": "笔试语数外+职测300分；学前等加试语言、形体", "src": "学校官网PDF；仅大纲", "extra": []}, {"n": "苏州旅游职业学院", "tpl": "B 语数英+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_96/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "苏州经贸职业技术学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/766005231101011052.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州职业技术大学", "tpl": "A 语数+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zhaosheng.jssvc.edu.cn/2026/0224/c1211a190094/page.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "昆山登云科技职业学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.renrendoc.com/paper/486102244.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "硅湖职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/197104060015010052.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州工业园区职业技术学院", "tpl": "A 语数+职测 + 艺术省统考", "s": "有公开真题/样题", "t": "官方样题", "y": "2024", "title": "2024年提前招生校测（样题）", "url": "https://m.jszs.com/uploads/file/202403/18/1710727115310780.pdf", "struct": "30道单选含答案，综合卷：语文/人文、英语、数学、物理、生物、化学、地理、政治、历史", "src": "江苏招生考试网PDF，标题明确样题；2026结构已变", "extra": []}, {"n": "苏州托普信息职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/758031073067007044.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "苏州高博职业学院", "tpl": "C 纯职测 + 含面试加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jszs.com/n/476861.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南通卫生健康职业学院", "tpl": "待核（简章未明）", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jszs.com/n/476753.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "南通师范高等专科学校", "tpl": "B 语数英+职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/858031063143007050.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "南通科技职业学院", "tpl": "B 语数英+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.renrendoc.com/paper/511594653.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "南通职业大学", "tpl": "A 语数+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/346205020203011055.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏商贸职业学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/848130000123007032.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏工程职业技术学院", "tpl": "A 语数+职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/738032003071007036.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏航运职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/228020022071007036.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "扬州工业职业技术学院", "tpl": "A 语数+职测 + 体育加试", "s": "有公开真题/样题", "t": "官方样卷（含答案）", "y": "2026", "title": "2026年提前招生选拔综合测试卷（样卷）及答案", "url": "https://zjc.ypi.edu.cn/_upload/article/files/32/49/cbb3cf694dbdbd8009a4fddff57b/b5258b97-bbc8-4ba9-8599-358918f28d2a.pdf", "struct": "全单选100题×2分=200分：文化素质65题130分（语文25+数学25+思政15），职测35题70分", "src": "学校招生网官方PDF；答案 https://zjc.ypi.edu.cn/_upload/article/files/32/49/cbb3cf694dbdbd8009a4fddff57b/f2f89cda-57d5-465c-9112-0a22ac4a40f4.pdf", "extra": ["https://zjc.ypi.edu.cn/_upload/article/files/32/49/cbb3cf694dbdbd8009a4fddff57b/f2f89cda-57d5-465c-9112-0a22ac4a40f4.pdf"]}, {"n": "扬州职业技术大学", "tpl": "B 语数英+职测 + 体育加试", "s": "有公开真题/样题", "t": "官方样卷", "y": "2026", "title": "2026年扬州市职业大学提前招生职业适应性测试样卷", "url": "https://zsjy.yzpc.edu.cn/_upload/article/files/66/d6/455733dd40ecb623eb6b22175a99/d62dd599-a3bf-472a-bc2e-d5aff42dc375.pdf", "struct": "200分150分钟：语文70+数学70+外语60；语文含默写、文言与现代文阅读主观题", "src": "学校招生就业网官方PDF，标题用旧校名", "extra": []}, {"n": "江苏旅游职业学院", "tpl": "C 纯职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_89/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "扬州中瑞酒店职业学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/537143050112010042.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江海职业技术学院", "tpl": "C 纯职测 + 含面试加试/艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/978105047071007036.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏农牧科技职业学院", "tpl": "A 语数+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/758052001116007044.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "泰州职业技术学院", "tpl": "B 语数英+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zs.tzpc.edu.cn/2026/0210/c535a34798/page.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江苏农林职业技术学院", "tpl": "A 语数+职测 + 含面试加试", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/978037042071007036.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏航空职业技术学院", "tpl": "B 语数英+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/547115125111010042.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "镇江市高等专科学校", "tpl": "A 语数+职测 + 艺术省统考/体育加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_9/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "金山职业技术学院", "tpl": "C 纯职测 + 艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/206115034133011101.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "宿迁幼儿师范高等专科学校", "tpl": "B 语数英+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://zsjyc.yyz.edu.cn:443/2026/0315/c1463a26585/page.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "宿迁泽达职业技术学院", "tpl": "C 纯职测 + 含面试加试", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/138050131042007047.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "宿迁职业技术学院", "tpl": "C 纯职测 + 含面试加试", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/706131054142011050.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "徐州工业职业技术学院", "tpl": "C 纯职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_53/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "徐州幼儿师范高等专科学校", "tpl": "B 语数英+职测 + 艺术省统考/体育加试", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jszs.com/n/476807.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "徐州生物工程职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/277011146005010054.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏安全技术职业学院", "tpl": "A 语数+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://mp.weixin.qq.com/s?__biz=MzUzODQ4NjU3Mg==&mid=2247491049&idx=1&sn=fd34acdeaf594a69cf028d30519592fa&chksm=fb2ff44a8110f9afc4116ba4b016703ef2218cca5a4a383799914b5973363e7f9e425605610f&mpshare=1&scene=23&srcid=0807WaedNOsbOa8CHXMrmSXY&sharer_shareinfo=f791905b2a84f8761de6dc136f688773&sharer_shareinfo_first=f791905b2a84f8761de6dc136f688773", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江苏建筑职业技术大学", "tpl": "A 语数+职测 + 艺术省统考", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.jsviat.edu.cn/2026/0228/c4207a151980/page.htm", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "九州职业技术学院", "tpl": "C 纯职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.renrendoc.com/paper/511219749.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏护理职业学院", "tpl": "B 语数英+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/418132066012007040.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏电子信息职业学院", "tpl": "待核（简章未明）", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_34/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "江苏财经职业技术学院", "tpl": "B 语数英+职测 + 含面试加试", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/158010017053007045.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏食品药品职业技术学院", "tpl": "B 语数英+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/897112126011010044.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "炎黄职业技术学院", "tpl": "A 语数+职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://www.renrendoc.com/paper/392778450.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏医药职业学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/067155201146010035.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "盐城农业科技职业学院", "tpl": "C 纯职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_92/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "盐城工业职业技术学院", "tpl": "A 语数+职测 + 艺术省统考/体育加试", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/437115032050010054.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "盐城幼儿师范高等专科学校", "tpl": "B 语数英+职测 + 体育加试", "s": "有大纲示例（非真题）", "t": "官方大纲示例（加试材料）", "y": "2026", "title": "2026年提前招生第二轮校测公告", "url": "https://zsjyc.yyz.edu.cn:443/2026/0414/c1463a26760/page.htm", "struct": "笔试300分语数外+职测合卷；公告附件公布英语加试朗读材料", "src": "学校招生网官方公告；非笔试样卷", "extra": []}, {"n": "明达职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/607050153066010052.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "江苏财会职业学院", "tpl": "A 语数+职测", "s": "未找到公开真题", "t": "未找到公开真题", "y": "—", "title": "仅招生简章/校测大纲（科目分值）", "url": "https://www.chinaschool.com.cn/i_region/i_10_jiangsu/b_85/2026/jianzhang-2026.html", "struct": "按院校总表校测科目与分值备考", "src": "逐校检索官网/招生网及公开网络，未找到可核验真题/样题", "extra": []}, {"n": "连云港职业技术学院", "tpl": "A 语数+职测 + 含面试加试/艺术省统考", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/457154061043010044.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "铁门关职业技术学院", "tpl": "C 纯职测", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://max.book118.com/try_down/208030031071007045.pdf", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}, {"n": "长沙民政职业技术学院", "tpl": "待核（简章未明）", "s": "仅模拟/第三方声称（非真题）", "t": "模拟卷/第三方题库（非真题）", "y": "—", "title": "第三方单招职业适应性测试题库/声称历年真题页面", "url": "https://m.xiangzhe.com/danzhaoshiti/673450.html", "struct": "多为150道通用单选汇编，不同学校题目重复，可能与本校校测形式不符", "src": "非官方发布，未核验为本校真题；只能作通用练习，严禁称真题", "extra": []}];
+var rows = DATA.rows, excluded = DATA.excluded;
+
+var examByName={};
+EXAM.forEach(function(e){examByName[e.n]=e;});
+rows.forEach(function(r){var e=examByName[r["院校"]]; if(!e)return;
+  r["真题/样题状态"]=e.s; r["真题/样题类型"]=e.t; r["真题/样题年份"]=e.y;
+  r["真题/样题标题"]=e.title; r["真题/样题链接"]=e.url; r["真题/样题题型结构"]=e.struct;
+  r["真题/样题来源说明"]=e.src;});
+function examClass(s){
+  if(s.indexOf("有公开")===0)return "b-exam-official";
+  if(s.indexOf("有大纲")===0)return "b-exam-outline";
+  if(s.indexOf("仅模拟")===0)return "b-exam-third";
+  return "b-exam-none";}
+function examShort(s){
+  if(s.indexOf("有公开")===0)return "有公开真题/样题";
+  if(s.indexOf("有大纲")===0)return "大纲示例（非真题）";
+  if(s.indexOf("仅模拟")===0)return "仅第三方模拟（非真题）";
+  return "未找到公开真题";}
+
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function tplMain(r){var t=r["校测模板类型"]||"";
+  if(t.indexOf("A ")===0)return "A"; if(t.indexOf("B ")===0)return "B";
+  if(t.indexOf("C ")===0)return "C"; return "待核";}
+function evClass(r){var e=r["证据等级"]||"";
+  if(e.indexOf("强")===0)return "b-ev-strong";
+  if(e.indexOf("弱")===0)return "b-ev-weak"; return "b-ev-mid";}
+
+/* tabs */
+var tabs=document.querySelectorAll(".tab");
+tabs.forEach(function(t){t.addEventListener("click",function(){
+  tabs.forEach(function(x){x.setAttribute("aria-selected","false");});
+  t.setAttribute("aria-selected","true");
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on");});
+  document.getElementById(t.dataset.panel).classList.add("on");
+  window.scrollTo({top:0,behavior:"smooth"});
+});});
+
+/* filter options */
+function fillSelect(id,key,label){
+  var seen={},vals=[];
+  rows.forEach(function(r){var v=r[key];if(v&&!seen[v]){seen[v]=1;vals.push(v);}});
+  vals.sort(function(a,b){return a.localeCompare(b,"zh");});
+  var sel=document.getElementById(id);
+  sel.innerHTML='<option value="">全部'+label+'</option>'+vals.map(function(v){
+    var n=rows.filter(function(r){return r[key]===v;}).length;
+    return '<option value="'+esc(v)+'">'+esc(v)+'（'+n+'）</option>';}).join("");
+}
+fillSelect("f-city","城市","城市");
+fillSelect("f-nature","办学性质","性质");
+fillSelect("f-dir","强势方向分类","方向");
+fillSelect("f-region","区域","区域");
+
+var tplFilters=[
+  {id:"",label:"全部模板"},
+  {id:"A",label:"A 语数+职测"},
+  {id:"B",label:"B 语数英+职测"},
+  {id:"C",label:"C 纯职测"},
+  {id:"待核",label:"待核"},
+  {id:"面试",label:"含面试加试 D"},
+  {id:"艺术",label:"含艺术省统考 E"},
+  {id:"体育",label:"含体育加试 F"}
+];
+var tplSel="";
+var chipsBox=document.getElementById("tpl-chips");
+chipsBox.innerHTML=tplFilters.map(function(f){
+  var n=f.id===""?rows.length:rows.filter(function(r){
+    return f.id.length===1||f.id==="待核"?tplMain(r)===f.id:(r["校测模板类型"]||"").indexOf(f.id)>=0;
+  }).length;
+  return '<button type="button" class="chip" data-tpl="'+esc(f.id)+'" aria-pressed="'+(f.id===""?"true":"false")+'">'+esc(f.label)+' '+n+'</button>';
+}).join("");
+chipsBox.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  tplSel=b.dataset.tpl;
+  chipsBox.querySelectorAll(".chip").forEach(function(c){
+    c.setAttribute("aria-pressed",c===b?"true":"false");});
+  render();
+});
+
+var FIELDS=["城市/校区","层次","双高/示范等身份","2026提前招生状态","合格考要求（几门/折算）",
+  "校测模板类型","校测科目与分值","形式与时长","录取总分构成","特殊专业测试","学费区间","备注","证据等级"];
+
+function card(r){
+  var warn=(r["校测模板类型"]||"").indexOf("待核")>=0;
+  var detail=FIELDS.map(function(k){
+    var v=r[k]; if(!v)return "";
+    return '<div class="kv"><b>'+esc(k.replace(/（.*?）/g,""))+'：</b>'+esc(v)+'</div>';
+  }).join("");
+  var e=examByName[r["院校"]];
+  var examDetail="";
+  if(e){
+    var linkLabel=e.s.indexOf("有公开")===0?"打开真题/样题原文件"
+      :e.s.indexOf("有大纲")===0?"打开大纲示例（非真题）"
+      :e.s.indexOf("仅模拟")===0?"第三方页面（非真题）":"简章/大纲链接";
+    examDetail='<div class="kv"><b>真题/样题：</b>'+esc(e.s)+' · '+esc(e.t)
+      +(e.y&&e.y!=="—"?" · "+esc(e.y)+"年":"")+'</div>'
+      +'<div class="kv"><b>试卷/页面：</b>'+esc(e.title)+'</div>'
+      +'<div class="kv"><b>题型结构：</b>'+esc(e.struct)+'</div>'
+      +'<div class="kv"><b>来源说明：</b>'+esc(e.src)+'</div>'
+      +(/^https?:\/\//.test(e.url||"")
+        ?'<div class="kv"><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+linkLabel+' ↗</a></div>':"")
+      +e.extra.map(function(u,i){
+        return '<div class="kv"><a href="'+esc(u)+'" target="_blank" rel="noopener">附带文件 '+(i+1)+'（见来源说明）↗</a></div>';}).join("");
+  }
+  var examLine=(e&&e.s.indexOf("有公开")===0)
+    ?'<div class="kv"><b>真题/样题：</b><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.title)+' ↗</a></div>':"";
+  return '<article class="card">'
+    +'<h3>'+esc(r["院校"])+'</h3>'
+    +'<div class="meta">'+esc(r["城市/校区"])+'</div>'
+    +'<div class="badges">'
+    +'<span class="badge '+(warn?"b-warn":"b-tpl")+'">'+esc(r["校测模板类型"])+'</span>'
+    +'<span class="badge b-nature">'+esc(r["办学性质"])+'</span>'
+    +'<span class="badge b-dir">'+esc(r["强势方向分类"])+'</span>'
+    +'<span class="badge '+evClass(r)+'">证据：'+esc(r["证据等级"])+'</span>'
+    +(r["真题/样题状态"]?'<span class="badge '+examClass(r["真题/样题状态"])+'">'+esc(examShort(r["真题/样题状态"]))+'</span>':"")
+    +'</div>'
+    +'<div class="kv"><b>强势专业：</b>'+esc(r["强势专业方向"])+'</div>'
+    +'<div class="kv"><b>校测：</b>'+esc(r["校测科目与分值"])+'</div>'
+    +'<div class="kv"><b>合格考：</b>'+esc(r["合格考要求（几门/折算）"])+'</div>'
+    +examLine
+    +'<div class="detail">'+detail+examDetail+'</div>'
+    +'<div class="card-actions">'
+    +'<button type="button" class="toggle" aria-expanded="false">看详情</button>'
+    +(/^https?:\/\//.test(r["官网/简章链接"]||"")
+      ? '<a class="linkbtn" href="'+esc(r["官网/简章链接"])+'" target="_blank" rel="noopener">官网 / 简章</a>'
+      : '<span class="linkbtn" style="background:var(--surface2);color:var(--muted);border:1px dashed var(--line)">简章链接待核</span>')
+    +'</div></article>';
+}
+
+var examFilters=[
+  {id:"",label:"全部真题状态"},
+  {id:"有公开真题/样题",label:"有公开真题/样题"},
+  {id:"有大纲示例（非真题）",label:"大纲示例"},
+  {id:"仅模拟/第三方声称（非真题）",label:"仅第三方模拟"},
+  {id:"未找到公开真题",label:"未找到公开真题"}
+];
+var examSel="";
+var examChipsBox=document.getElementById("exam-chips");
+examChipsBox.innerHTML=examFilters.map(function(f){
+  var n=f.id===""?rows.length:rows.filter(function(r){return r["真题/样题状态"]===f.id;}).length;
+  return '<button type="button" class="chip" data-exam="'+esc(f.id)+'" aria-pressed="'+(f.id===""?"true":"false")+'">'+esc(f.label)+' '+n+'</button>';
+}).join("");
+examChipsBox.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  examSel=b.dataset.exam;
+  examChipsBox.querySelectorAll(".chip").forEach(function(c){
+    c.setAttribute("aria-pressed",c===b?"true":"false");});
+  render();
+});
+
+var current=[];
+function render(){
+  var q=document.getElementById("q").value.trim().toLowerCase();
+  var city=document.getElementById("f-city").value;
+  var nature=document.getElementById("f-nature").value;
+  var dir=document.getElementById("f-dir").value;
+  var region=document.getElementById("f-region").value;
+  current=rows.filter(function(r){
+    if(city&&r["城市"]!==city)return false;
+    if(nature&&r["办学性质"]!==nature)return false;
+    if(dir&&r["强势方向分类"]!==dir)return false;
+    if(region&&r["区域"]!==region)return false;
+    if(examSel&&r["真题/样题状态"]!==examSel)return false;
+    if(tplSel){
+      if(tplSel.length===1||tplSel==="待核"){if(tplMain(r)!==tplSel)return false;}
+      else if((r["校测模板类型"]||"").indexOf(tplSel)<0)return false;
+    }
+    if(q){
+      var hay=Object.keys(r).map(function(k){return r[k];}).join(" ").toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  document.getElementById("grid").innerHTML=current.map(card).join("");
+  document.getElementById("empty").hidden=current.length>0;
+  document.getElementById("count").innerHTML=current.length+' 所 <small>/ 共 '+rows.length+' 所</small>';
+}
+["q","f-city","f-nature","f-dir","f-region"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",render);
+  document.getElementById(id).addEventListener("change",render);
+});
+document.getElementById("grid").addEventListener("click",function(e){
+  var b=e.target.closest(".toggle"); if(!b)return;
+  var d=b.closest(".card").querySelector(".detail");
+  var open=d.classList.toggle("open");
+  b.textContent=open?"收起详情":"看详情";
+  b.setAttribute("aria-expanded",open?"true":"false");
+});
+document.getElementById("reset").addEventListener("click",function(){
+  document.getElementById("q").value="";
+  ["f-city","f-nature","f-dir","f-region"].forEach(function(id){
+    document.getElementById(id).value="";});
+  tplSel=""; examSel="";
+  chipsBox.querySelectorAll(".chip").forEach(function(c,i){
+    c.setAttribute("aria-pressed",i===0?"true":"false");});
+  examChipsBox.querySelectorAll(".chip").forEach(function(c,i){
+    c.setAttribute("aria-pressed",i===0?"true":"false");});
+  render();
+});
+document.getElementById("csv").addEventListener("click",function(){
+  var cols=["院校","城市","区域","城市/校区","办学性质","层次","双高/示范等身份","强势方向分类",
+    "强势专业方向","2026提前招生状态","合格考要求（几门/折算）","校测模板类型","校测科目与分值",
+    "形式与时长","录取总分构成","特殊专业测试","学费区间","备注","证据等级","官网/简章链接",
+    "真题/样题状态","真题/样题类型","真题/样题年份","真题/样题标题","真题/样题链接","真题/样题题型结构","真题/样题来源说明"];
+  function cell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+  var lines=[cols.map(cell).join(",")].concat(current.map(function(r){
+    return cols.map(function(c){return cell(r[c]);}).join(",");}));
+  var blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="江苏高职提前招生院校汇总-2026口径.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+
+/* excluded list */
+document.getElementById("excluded").innerHTML=
+  "<table><tr><th>院校</th><th>城市</th><th>状态</th><th>原因</th></tr>"+
+  excluded.map(function(e){
+    return "<tr><td>"+esc(e[0])+"</td><td>"+esc(e[1])+"</td><td>"+esc(e[2])+"</td><td>"+esc(e[3])+"</td></tr>";
+  }).join("")+"</table>";
+
+
+/* exams panel */
+var examPageFilters=[
+  {id:"official",label:"官方公开（真题/样题+大纲）"},
+  {id:"有公开真题/样题",label:"有公开真题/样题"},
+  {id:"有大纲示例（非真题）",label:"大纲示例"},
+  {id:"仅模拟/第三方声称（非真题）",label:"仅第三方模拟"},
+  {id:"未找到公开真题",label:"未找到公开真题"},
+  {id:"all",label:"全部"}
+];
+var examPageSel="official";
+function examMatch(e,sel){
+  if(sel==="all")return true;
+  if(sel==="official")return e.s.indexOf("有公开")===0||e.s.indexOf("有大纲")===0;
+  return e.s===sel;}
+var examPageChips=document.getElementById("exam-page-chips");
+examPageChips.innerHTML=examPageFilters.map(function(f){
+  var n=EXAM.filter(function(e){return examMatch(e,f.id);}).length;
+  return '<button type="button" class="chip" data-exam-page="'+esc(f.id)+'" aria-pressed="'+(f.id===examPageSel?"true":"false")+'">'+esc(f.label)+' '+n+'</button>';
+}).join("");
+function examCard(e){
+  var official=e.s.indexOf("有公开")===0;
+  var linkLabel=official?"打开真题/样题原文件"
+    :e.s.indexOf("有大纲")===0?"打开大纲示例（非真题）"
+    :e.s.indexOf("仅模拟")===0?"第三方页面（非真题，仅作通用练习）":"简章/大纲链接";
+  var linkCls=official?"":(e.s.indexOf("仅模拟")===0?"warnlink":"alt");
+  var host=""; try{host=new URL(e.url).hostname;}catch(_){}
+  return '<article class="exam-card'+(official?" official":"")+'">'
+    +'<h3>'+esc(e.n)+'</h3>'
+    +'<div class="badges"><span class="badge '+examClass(e.s)+'">'+esc(e.s)+'</span>'
+    +'<span class="badge b-dir">'+esc(e.t)+(e.y&&e.y!=="—"?" · "+esc(e.y)+"年":"")+'</span>'
+    +'<span class="badge b-tpl">'+esc(e.tpl)+'</span></div>'
+    +'<div class="exam-title">'+esc(e.title)+'</div>'
+    +'<div class="kv"><b>题型结构：</b>'+esc(e.struct)+'</div>'
+    +'<div class="kv"><b>来源说明：</b>'+esc(e.src)+'</div>'
+    +(host?'<div class="exam-src">来源站点：'+esc(host)+'</div>':"")
+    +'<div class="exam-links">'
+    +(/^https?:\/\//.test(e.url||"")
+      ?'<a class="'+linkCls+'" href="'+esc(e.url)+'" target="_blank" rel="noopener">'+linkLabel+' ↗</a>'
+      :'<span class="exam-src">链接待核</span>')
+    +e.extra.map(function(u,i){
+      return '<a class="alt" href="'+esc(u)+'" target="_blank" rel="noopener">附带文件 '+(i+1)+'（见来源说明）↗</a>';}).join("")
+    +'</div></article>';
+}
+function renderExams(){
+  var q=document.getElementById("eq").value.trim().toLowerCase();
+  var list=EXAM.filter(function(e){
+    if(!examMatch(e,examPageSel))return false;
+    if(q&&(e.n+" "+e.title+" "+e.struct+" "+e.t+" "+e.tpl).toLowerCase().indexOf(q)<0)return false;
+    return true;});
+  var order={"有公开真题/样题":0,"有大纲示例（非真题）":1,"仅模拟/第三方声称（非真题）":2,"未找到公开真题":3};
+  list.sort(function(a,b){return (order[a.s]-order[b.s])||a.n.localeCompare(b.n,"zh");});
+  document.getElementById("exam-grid").innerHTML=list.map(examCard).join("");
+  document.getElementById("exam-empty").hidden=list.length>0;
+  document.getElementById("ecount").innerHTML=list.length+' 所 <small>/ 共 '+EXAM.length+' 所</small>';
+}
+examPageChips.addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b)return;
+  examPageSel=b.dataset.examPage;
+  examPageChips.querySelectorAll(".chip").forEach(function(c){
+    c.setAttribute("aria-pressed",c===b?"true":"false");});
+  renderExams();
+});
+document.getElementById("eq").addEventListener("input",function(){
+  if(this.value.trim()&&examPageSel!=="all"){
+    examPageSel="all";
+    examPageChips.querySelectorAll(".chip").forEach(function(c){
+      c.setAttribute("aria-pressed",c.dataset.examPage==="all"?"true":"false");});
+  }
+  renderExams();
+});
+renderExams();
+
+render();
+</script>
+</body>
+</html>
